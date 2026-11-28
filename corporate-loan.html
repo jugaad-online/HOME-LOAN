@@ -56,51 +56,47 @@
       under UCO Corporate Home Loan Scheme and furnish below the necessary information &amp; relevant particulars:-
     </p>
 
-    <table class="form">
+    <table class="form company-details">
       <tr><td colspan="2" class="sec-head">DETAILS OF COMPANY</td></tr>
       <tr>
-        <td class="label" style="width:8%">1.</td>
-        <td><strong>NAME OF THE COMPANY</strong><br /><input class="upper" type="text" name="co_name" required /></td>
+        <td class="label">1.</td>
+        <td><strong>NAME OF THE COMPANY</strong> <input class="upper" type="text" name="co_name" required /></td>
       </tr>
       <tr>
         <td class="label">2.</td>
-        <td><strong>DATE OF COMMENCEMENT / INCORPORATION</strong><br /><input type="date" name="co_incorp" /></td>
+        <td><strong>DATE OF COMMENCEMENT / INCORPORATION</strong> <input type="date" name="co_incorp" /></td>
       </tr>
       <tr>
         <td class="label">3.</td>
-        <td><strong>CONSTITUTION</strong><br /><input type="text" name="co_constitution" placeholder="e.g. Private Limited / Public Limited / LLP" /></td>
+        <td><strong>CONSTITUTION</strong> <input type="text" name="co_constitution" placeholder="e.g. Private Limited / Public Limited / LLP" /></td>
       </tr>
       <tr>
         <td class="label">4.</td>
-        <td><strong>NATURE OF BUSINESS / ACTIVITY</strong><br /><input type="text" name="co_nature" /></td>
+        <td><strong>NATURE OF BUSINESS / ACTIVITY</strong> <input type="text" name="co_nature" /></td>
       </tr>
       <tr>
         <td class="label">5.</td>
         <td>
           <strong>REGISTERED &amp; BUSINESS ADDRESS</strong>
-          <table class="form" style="margin-top:4px">
+          <table class="form compact">
             <tr>
-              <td style="width:8%">1.</td>
+              <td class="num">1.</td>
               <td>
-                <textarea name="addr1" rows="2" placeholder="Registered Address"></textarea>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-top:4px">
-                  <input type="tel" name="addr1_phone" placeholder="Phone" />
-                  <input type="tel" name="addr1_mobile" placeholder="Mobile" />
-                  <input type="text" name="addr1_fax" placeholder="Fax" />
-                  <input type="email" name="addr1_email" placeholder="Email" />
-                </div>
+                <input type="text" name="addr1" placeholder="Registered Address" />
+                Phone <input type="tel" name="addr1_phone" class="inline" />
+                Mobile <input type="tel" name="addr1_mobile" class="inline" />
+                Fax <input type="text" name="addr1_fax" class="inline" />
+                Email <input type="email" name="addr1_email" class="inline" />
               </td>
             </tr>
             <tr>
-              <td>2.</td>
+              <td class="num">2.</td>
               <td>
-                <textarea name="addr2" rows="2" placeholder="Business Address"></textarea>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-top:4px">
-                  <input type="tel" name="addr2_phone" placeholder="Phone" />
-                  <input type="tel" name="addr2_mobile" placeholder="Mobile" />
-                  <input type="text" name="addr2_fax" placeholder="Fax" />
-                  <input type="email" name="addr2_email" placeholder="Email" />
-                </div>
+                <input type="text" name="addr2" placeholder="Business Address" />
+                Phone <input type="tel" name="addr2_phone" class="inline" />
+                Mobile <input type="tel" name="addr2_mobile" class="inline" />
+                Fax <input type="text" name="addr2_fax" class="inline" />
+                Email <input type="email" name="addr2_email" class="inline" />
               </td>
             </tr>
           </table>
@@ -108,22 +104,22 @@
       </tr>
       <tr>
         <td class="label">6.</td>
-        <td><strong>PAN NO.</strong><br /><input class="upper" type="text" name="co_pan" maxlength="10" /></td>
+        <td><strong>PAN NO.</strong> <input class="upper" type="text" name="co_pan" maxlength="10" /></td>
       </tr>
       <tr>
         <td class="label">7.</td>
-        <td><strong>CIN NO.</strong><br /><input class="upper" type="text" name="co_cin" /></td>
+        <td><strong>CIN NO.</strong> <input class="upper" type="text" name="co_cin" /></td>
       </tr>
       <tr>
         <td class="label">8.</td>
-        <td><strong>TIN NO.</strong><br /><input type="text" name="co_tin" /></td>
+        <td><strong>TIN NO.</strong> <input type="text" name="co_tin" /></td>
       </tr>
       <tr>
         <td class="label">9.</td>
         <td>
           <strong>BUSINESS PERFORMANCE FOR THE LAST 3 YEARS (ENCLOSE THE PROOF)</strong>
-          <span class="sub"> (Amount in Lakh)</span>
-          <table class="form" style="margin-top:4px">
+          <span class="sub">(Amount in Lakh)</span>
+          <table class="form compact">
             <tr>
               <th>Years</th>
               <th>Net-worth</th>
@@ -163,11 +159,11 @@
         <td class="label">10.</td>
         <td>
           <strong>PARTICULARS OF DIRECTORS</strong>
-          <table class="form" style="margin-top:4px">
+          <table class="form compact">
             <tr>
               <th style="width:4%">#</th>
               <th>Name</th>
-              <th style="width:8%">Age</th>
+              <th style="width:7%">Age</th>
               <th>Qualification</th>
               <th>Networth</th>
               <th>DIN</th>
@@ -219,7 +215,7 @@
       </tr>
       <tr>
         <td class="label">11.</td>
-        <td><strong>External Rating as per latest availed balance sheet</strong><br /><input type="text" name="ext_rating" /></td>
+        <td><strong>External Rating as per latest availed balance sheet</strong> <input type="text" name="ext_rating" /></td>
       </tr>
     </table>
 
