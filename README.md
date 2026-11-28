@@ -8,6 +8,10 @@ HTML recreation of UCO Bank annexure application forms from Master Circular CHO/
 2. [Top Up Home Loan](topup-loan.html)  
 3. [Corporate Home Loan](corporate-loan.html) — Annexure-IV  
 
+## Open online
+
+**https://jugaad-online.github.io/HOME-LOAN/**
+
 ## Run locally
 
 Double-click `open.bat` (or `serve.bat`), then open:
