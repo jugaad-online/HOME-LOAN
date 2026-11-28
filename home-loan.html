@@ -31,22 +31,22 @@
     <!-- PAGE 1 — as original Annexure-I page 1 -->
     <div class="a4-page">
     <div class="form-top">
+      <div class="brand-center">
+        <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" />
+      </div>
+      <div class="annexure-tag">Annexure-I</div>
       <div class="addr-block">
         <p>To</p>
         <p>The Manager</p>
         <p>UCO Bank</p>
         <p><span class="branch-line"><input type="text" name="branchName" required placeholder="................" /> Branch</span></p>
-      </div>
-      <div class="brand-center">
-        <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" />
+        <p style="margin-top:6px">Sir / Madam,</p>
       </div>
       <div class="photos">
-        <div class="annexure-tag">Annexure-I</div>
         <label class="photo-box"><span>Passport size<br>Photograph<br><em>Applicant</em></span><input type="file" accept="image/*" /></label>
         <label class="photo-box"><span>Passport size<br>Photograph<br><em>Co-Applicant</em></span><input type="file" accept="image/*" /></label>
       </div>
     </div>
-    <p style="margin:2px 0 4px">Sir / Madam,</p>
 
     <p class="subject">Sub: - Application for Term Loan under UCO Home Loan Scheme</p>
 
@@ -90,11 +90,11 @@
           <td colspan="3"><input class="upper" type="text" name="co_husband" /></td>
         </tr>
         <tr>
-          <td class="label">Date of Birth<br><span class="sub">(dd/mm/yyyy)</span> / Age <span class="sub">(years)</span></td>
+          <td class="label">Date of Birth<br><span class="sub">(dd/mm/yyyy)</span></td>
           <td colspan="2"><input type="date" name="app_dob" id="app_dob" required /></td>
-          <td><input type="number" name="app_age" data-age-for="app_dob" readonly placeholder="Age" /></td>
+          <td><input type="number" name="app_age" data-age-for="app_dob" readonly placeholder="Age (years)" /></td>
           <td colspan="2"><input type="date" name="co_dob" id="co_dob" /></td>
-          <td><input type="number" name="co_age" data-age-for="co_dob" readonly placeholder="Age" /></td>
+          <td><input type="number" name="co_age" data-age-for="co_dob" readonly placeholder="Age (years)" /></td>
         </tr>
         <tr>
           <td class="label">Gender (√)</td>
@@ -144,7 +144,7 @@
       </tbody>
     </table>
 
-    <!-- CURRENT ADDRESS -->
+    <!-- CURRENT ADDRESS — as original: Applicant 2 cols + Co-Applicant 2 cols -->
     <table class="form">
       <tr><td colspan="5" class="sec-head">CURRENT ADDRESS</td></tr>
       <tr>
@@ -158,35 +158,35 @@
         <td colspan="2"><textarea name="co_cur_addr" rows="3"></textarea></td>
       </tr>
       <tr>
-        <td class="label">Municipality /Corporation / Panchayat &amp; Village/Town</td>
+        <td class="label">Municipality /Corporation / Panchayat<br><span class="sub">Village/Town</span></td>
         <td><input type="text" name="app_cur_muni" placeholder="Municipality/Corporation/Panchayat" /></td>
         <td><input type="text" name="app_cur_village" placeholder="Village/Town" /></td>
         <td><input type="text" name="co_cur_muni" placeholder="Municipality/Corporation/Panchayat" /></td>
         <td><input type="text" name="co_cur_village" placeholder="Village/Town" /></td>
       </tr>
       <tr>
-        <td class="label">City / Post-Office</td>
+        <td class="label">City<br><span class="sub">Post-Office</span></td>
         <td><input type="text" name="app_cur_city" placeholder="City" /></td>
         <td><input type="text" name="app_cur_po" placeholder="Post-Office" /></td>
         <td><input type="text" name="co_cur_city" placeholder="City" /></td>
         <td><input type="text" name="co_cur_po" placeholder="Post-Office" /></td>
       </tr>
       <tr>
-        <td class="label">District / State</td>
+        <td class="label">District<br><span class="sub">State</span></td>
         <td><input type="text" name="app_cur_dist" placeholder="District" /></td>
         <td><input type="text" name="app_cur_state" placeholder="State" /></td>
         <td><input type="text" name="co_cur_dist" placeholder="District" /></td>
         <td><input type="text" name="co_cur_state" placeholder="State" /></td>
       </tr>
       <tr>
-        <td class="label">Pin Code / E mail</td>
+        <td class="label">Pin Code<br><span class="sub">E mail</span></td>
         <td><input type="text" name="app_cur_pin" maxlength="6" placeholder="Pin Code" /></td>
         <td><input type="email" name="app_cur_email" placeholder="E mail" /></td>
         <td><input type="text" name="co_cur_pin" maxlength="6" placeholder="Pin Code" /></td>
         <td><input type="email" name="co_cur_email" placeholder="E mail" /></td>
       </tr>
       <tr>
-        <td class="label">Phone / Mobile</td>
+        <td class="label">Phone<br><span class="sub">Mobile</span></td>
         <td><input type="tel" name="app_cur_phone" placeholder="Phone" /></td>
         <td><input type="tel" name="app_cur_mobile" placeholder="Mobile" required /></td>
         <td><input type="tel" name="co_cur_phone" placeholder="Phone" /></td>
@@ -312,11 +312,18 @@
         <th colspan="2">Co-Applicant</th>
       </tr>
       <tr>
-        <td class="label">Academic / Professional Qualification</td>
-        <td><input type="text" name="app_academic" placeholder="Academic Qualification" /></td>
-        <td><input type="text" name="app_professional" placeholder="Professional Qualification" /></td>
-        <td><input type="text" name="co_academic" placeholder="Academic Qualification" /></td>
-        <td><input type="text" name="co_professional" placeholder="Professional Qualification" /></td>
+        <th style="width:14%"></th>
+        <th>Academic Qualification</th>
+        <th>Professional Qualification</th>
+        <th>Academic Qualification</th>
+        <th>Professional Qualification</th>
+      </tr>
+      <tr>
+        <td class="label">Qualification</td>
+        <td><input type="text" name="app_academic" /></td>
+        <td><input type="text" name="app_professional" /></td>
+        <td><input type="text" name="co_academic" /></td>
+        <td><input type="text" name="co_professional" /></td>
       </tr>
     </table>
 
