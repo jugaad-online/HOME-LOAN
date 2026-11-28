@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCO Home Loan Application Forms</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Forms need http:// — redirect if opened as a local file */
+    if (location.protocol === "file:") {
+      location.replace("http://127.0.0.1:8765/");
+    }
+  </script>
+</head>
+<body>
+  <div class="hub">
+    <div class="brand-center" style="margin-bottom:18px">
+      <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" style="height:18mm;max-height:18mm" />
+      <p style="margin:8px 0 0;font-size:12px;color:#555">Master Circular CHO/RBD/07/2025-26 · Dated 21/04/2025</p>
+    </div>
+    <h1 style="font-size:18px">Fillable Application Forms</h1>
+    <p>Click a form below to open it. Fill in, then use <strong>Download PDF</strong>.</p>
+    <p style="background:#fff8f0;border:1px solid #e0c8a8;padding:10px 12px;font-size:12px">
+      <strong>How to open:</strong> double-click <code>open.bat</code>
+      (starts the local server and opens this page).
+    </p>
+    <ul class="hub-list">
+      <li>
+        <a href="home-loan.html" id="link-home">
+          <strong>1. UCO Home Loan Scheme — Annexure-I</strong>
+          <span>Click to open · A4 pages · Download PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="topup-loan.html" id="link-topup">
+          <strong>2. UCO Top Up Home Loan Scheme</strong>
+          <span>Click to open · Fillable form · Download PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="corporate-loan.html" id="link-corporate">
+          <strong>3. UCO Corporate Home Loan Scheme — Annexure-IV</strong>
+          <span>Click to open · Fillable form · Download PDF</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <script>
+    (function () {
+      var base = location.origin + "/";
+      ["link-home", "link-topup", "link-corporate"].forEach(function (id) {
+        var a = document.getElementById(id);
+        if (!a) return;
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          location.href = base + a.getAttribute("href");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

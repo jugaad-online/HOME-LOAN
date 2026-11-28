@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annexure-I | UCO Home Loan Application</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <a href="index.html">All forms</a>
+      <a href="home-loan.html" class="active">Home Loan</a>
+      <a href="topup-loan.html">Top Up</a>
+      <a href="corporate-loan.html">Corporate</a>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-ghost" id="btnSave">Save Draft</button>
+      <button type="button" class="btn btn-ghost" id="btnLoad">Load Draft</button>
+      <button type="button" class="btn btn-danger" id="btnClear">Clear</button>
+      <button type="button" class="btn btn-ghost" id="btnSelectedOnly" data-on="0">Selected Only</button>
+      <button type="button" class="btn btn-ghost" id="btnPreview">Preview A4</button>
+      <button type="button" class="btn" id="btnPrint">Print HTML</button>
+      <button type="button" class="btn btn-accent" id="btnExportPdf">Download PDF</button>
+      <button type="submit" form="loanForm" class="btn">Validate</button>
+    </div>
+  </div>
+
+  <form id="loanForm" class="sheet" data-storage-key="uco_home_loan_v2" data-scheme="home" data-manual-pages="1" novalidate>
+
+    <!-- PAGE 1 — as original Annexure-I page 1 -->
+    <div class="a4-page">
+    <div class="form-top">
+      <div class="addr-block">
+        <p>To</p>
+        <p>The Manager</p>
+        <p>UCO Bank</p>
+        <p><span class="branch-line"><input type="text" name="branchName" required placeholder="................" /> Branch</span></p>
+      </div>
+      <div class="brand-center">
+        <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" />
+      </div>
+      <div class="photos">
+        <div class="annexure-tag" style="position:static;text-align:right;margin-bottom:2px">Annexure-I</div>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Applicant</em></span><input type="file" accept="image/*" /></label>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Co-Applicant</em></span><input type="file" accept="image/*" /></label>
+      </div>
+    </div>
+    <p style="margin:2px 0 4px">Sir / Madam,</p>
+
+    <p class="subject">Sub: - Application for Term Loan under UCO Home Loan Scheme</p>
+
+    <p class="intro">
+      I / We apply for sanction of a term loan limit of Rs
+      <input class="fill" type="number" name="loanAmount" min="0" required />
+      in favour of me/ us under UCO Home Loan Scheme and furnish below the necessary information &amp; relevant particulars:-
+    </p>
+
+    <!-- PERSONAL -->
+    <table class="form">
+      <thead>
+        <tr>
+          <th rowspan="2" style="width:14%"></th>
+          <th colspan="3">Applicant</th>
+          <th colspan="3">Co-Applicant</th>
+        </tr>
+        <tr>
+          <th>First Name</th><th>Middle Name</th><th>Surname</th>
+          <th>First Name</th><th>Middle Name</th><th>Surname</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Name<br><span class="sub">(In Block letter)</span></td>
+          <td><input class="upper" type="text" name="app_fn" required /></td>
+          <td><input class="upper" type="text" name="app_mn" /></td>
+          <td><input class="upper" type="text" name="app_sn" required /></td>
+          <td><input class="upper" type="text" name="co_fn" /></td>
+          <td><input class="upper" type="text" name="co_mn" /></td>
+          <td><input class="upper" type="text" name="co_sn" /></td>
+        </tr>
+        <tr>
+          <td class="label">Father's Name</td>
+          <td colspan="3"><input class="upper" type="text" name="app_father" /></td>
+          <td colspan="3"><input class="upper" type="text" name="co_father" /></td>
+        </tr>
+        <tr>
+          <td class="label">Husband's Name</td>
+          <td colspan="3"><input class="upper" type="text" name="app_husband" /></td>
+          <td colspan="3"><input class="upper" type="text" name="co_husband" /></td>
+        </tr>
+        <tr>
+          <td class="label">Date of Birth<br><span class="sub">(dd/mm/yyyy)</span> / Age <span class="sub">(years)</span></td>
+          <td colspan="2"><input type="date" name="app_dob" id="app_dob" required /></td>
+          <td><input type="number" name="app_age" data-age-for="app_dob" readonly placeholder="Age" /></td>
+          <td colspan="2"><input type="date" name="co_dob" id="co_dob" /></td>
+          <td><input type="number" name="co_age" data-age-for="co_dob" readonly placeholder="Age" /></td>
+        </tr>
+        <tr>
+          <td class="label">Gender (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="app_gender" value="Female" /> Female</label>
+            <label><input type="radio" name="app_gender" value="Third-gender" /> Third-gender</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_gender" value="Male" /> Male</label>
+            <label><input type="radio" name="co_gender" value="Female" /> Female</label>
+            <label><input type="radio" name="co_gender" value="Third-gender" /> Third-gender</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Marital Status (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_marital" value="Married" /> Married</label>
+            <label><input type="radio" name="app_marital" value="Bachelor" /> Bachelor</label>
+            <label><input type="radio" name="app_marital" value="Widow" /> Widow</label>
+            <label><input type="radio" name="app_marital" value="Widower" /> Widower</label>
+            <label><input type="radio" name="app_marital" value="Divorced" /> Divorced</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_marital" value="Married" /> Married</label>
+            <label><input type="radio" name="co_marital" value="Bachelor" /> Bachelor</label>
+            <label><input type="radio" name="co_marital" value="Widow" /> Widow</label>
+            <label><input type="radio" name="co_marital" value="Widower" /> Widower</label>
+            <label><input type="radio" name="co_marital" value="Divorced" /> Divorced</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Category (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_cat" value="Gen" /> Gen</label>
+            <label><input type="radio" name="app_cat" value="SC" /> SC</label>
+            <label><input type="radio" name="app_cat" value="ST" /> ST</label>
+            <label><input type="radio" name="app_cat" value="OBC" /> OBC</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_cat" value="Gen" /> Gen</label>
+            <label><input type="radio" name="co_cat" value="SC" /> SC</label>
+            <label><input type="radio" name="co_cat" value="ST" /> ST</label>
+            <label><input type="radio" name="co_cat" value="OBC" /> OBC</label>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CURRENT ADDRESS -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">CURRENT ADDRESS</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Address<br><span class="sub">(Holding/ Premises no. Flat/floor no. Street Ward no. etc.)</span></td>
+        <td colspan="2"><textarea name="app_cur_addr" rows="3"></textarea></td>
+        <td colspan="2"><textarea name="co_cur_addr" rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat &amp; Village/Town</td>
+        <td><input type="text" name="app_cur_muni" placeholder="Municipality/Corporation/Panchayat" /></td>
+        <td><input type="text" name="app_cur_village" placeholder="Village/Town" /></td>
+        <td><input type="text" name="co_cur_muni" placeholder="Municipality/Corporation/Panchayat" /></td>
+        <td><input type="text" name="co_cur_village" placeholder="Village/Town" /></td>
+      </tr>
+      <tr>
+        <td class="label">City / Post-Office</td>
+        <td><input type="text" name="app_cur_city" placeholder="City" /></td>
+        <td><input type="text" name="app_cur_po" placeholder="Post-Office" /></td>
+        <td><input type="text" name="co_cur_city" placeholder="City" /></td>
+        <td><input type="text" name="co_cur_po" placeholder="Post-Office" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_cur_dist" placeholder="District" /></td>
+        <td><input type="text" name="app_cur_state" placeholder="State" /></td>
+        <td><input type="text" name="co_cur_dist" placeholder="District" /></td>
+        <td><input type="text" name="co_cur_state" placeholder="State" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin Code / E mail</td>
+        <td><input type="text" name="app_cur_pin" maxlength="6" placeholder="Pin Code" /></td>
+        <td><input type="email" name="app_cur_email" placeholder="E mail" /></td>
+        <td><input type="text" name="co_cur_pin" maxlength="6" placeholder="Pin Code" /></td>
+        <td><input type="email" name="co_cur_email" placeholder="E mail" /></td>
+      </tr>
+      <tr>
+        <td class="label">Phone / Mobile</td>
+        <td><input type="tel" name="app_cur_phone" placeholder="Phone" /></td>
+        <td><input type="tel" name="app_cur_mobile" placeholder="Mobile" required /></td>
+        <td><input type="tel" name="co_cur_phone" placeholder="Phone" /></td>
+        <td><input type="tel" name="co_cur_mobile" placeholder="Mobile" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of years in Current Address</td>
+        <td colspan="2"><input type="number" name="app_cur_years" min="0" step="0.5" /></td>
+        <td colspan="2"><input type="number" name="co_cur_years" min="0" step="0.5" /></td>
+      </tr>
+    </table>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">1</div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <!-- PERMANENT ADDRESS -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">PERMANENT ADDRESS</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Address<br><span class="sub">(Holding/ Premises no. Flat/floor no. Street Ward no. etc.)</span></td>
+        <td colspan="2"><textarea name="app_perm_addr" rows="3"></textarea></td>
+        <td colspan="2"><textarea name="co_perm_addr" rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat &amp; Village/Town</td>
+        <td><input type="text" name="app_perm_muni" /></td>
+        <td><input type="text" name="app_perm_village" /></td>
+        <td><input type="text" name="co_perm_muni" /></td>
+        <td><input type="text" name="co_perm_village" /></td>
+      </tr>
+      <tr>
+        <td class="label">City / Post-Office</td>
+        <td><input type="text" name="app_perm_city" /></td>
+        <td><input type="text" name="app_perm_po" /></td>
+        <td><input type="text" name="co_perm_city" /></td>
+        <td><input type="text" name="co_perm_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_perm_dist" /></td>
+        <td><input type="text" name="app_perm_state" /></td>
+        <td><input type="text" name="co_perm_dist" /></td>
+        <td><input type="text" name="co_perm_state" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin Code / Phone</td>
+        <td><input type="text" name="app_perm_pin" maxlength="6" /></td>
+        <td><input type="tel" name="app_perm_phone" /></td>
+        <td><input type="text" name="co_perm_pin" maxlength="6" /></td>
+        <td><input type="tel" name="co_perm_phone" /></td>
+      </tr>
+    </table>
+
+    <!-- STAFF RELATIONSHIP -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">RELATIONSHIP WITH ANY MEMBER OF UCO BANK STAFF</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Relationship with any Member of UCO Bank Staff (√)</td>
+        <td class="choices" colspan="1">
+          <label><input type="radio" name="app_staff" value="Yes" /> Yes</label>
+          <label><input type="radio" name="app_staff" value="No" checked /> No</label>
+        </td>
+        <td><span data-show-when="app_staff=Yes"><input type="text" name="app_staff_nature" placeholder="If yes, Nature of relationship" /></span></td>
+        <td class="choices">
+          <label><input type="radio" name="co_staff" value="Yes" /> Yes</label>
+          <label><input type="radio" name="co_staff" value="No" checked /> No</label>
+        </td>
+        <td><span data-show-when="co_staff=Yes"><input type="text" name="co_staff_nature" placeholder="If yes, Nature of relationship" /></span></td>
+      </tr>
+      <tr data-show-when="app_staff=Yes">
+        <td class="label">Name of the UCO Bank Staff / PFM No. (Applicant)</td>
+        <td><input type="text" name="app_staff_name" /></td>
+        <td><input type="text" name="app_staff_pfm" placeholder="PFM No." /></td>
+        <td colspan="2"></td>
+      </tr>
+      <tr data-show-when="co_staff=Yes">
+        <td class="label">Name of the UCO Bank Staff / PFM No. (Co-Applicant)</td>
+        <td colspan="2"></td>
+        <td><input type="text" name="co_staff_name" /></td>
+        <td><input type="text" name="co_staff_pfm" placeholder="PFM No." /></td>
+      </tr>
+      <tr data-show-when="app_staff=Yes">
+        <td class="label">Category / Place of Posting (Applicant)</td>
+        <td class="choices">
+          <label><input type="radio" name="app_staff_cat" value="Officer" /> Officer</label>
+          <label><input type="radio" name="app_staff_cat" value="Clerk" /> Clerk</label>
+          <label><input type="radio" name="app_staff_cat" value="Sub-staff" /> Sub-staff</label>
+        </td>
+        <td><input type="text" name="app_staff_posting" placeholder="Place of Posting" /></td>
+        <td colspan="2"></td>
+      </tr>
+      <tr data-show-when="co_staff=Yes">
+        <td class="label">Category / Place of Posting (Co-Applicant)</td>
+        <td colspan="2"></td>
+        <td class="choices">
+          <label><input type="radio" name="co_staff_cat" value="Officer" /> Officer</label>
+          <label><input type="radio" name="co_staff_cat" value="Clerk" /> Clerk</label>
+          <label><input type="radio" name="co_staff_cat" value="Sub-staff" /> Sub-staff</label>
+        </td>
+        <td><input type="text" name="co_staff_posting" placeholder="Place of Posting" /></td>
+      </tr>
+    </table>
+
+    <!-- EDUCATION -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">EDUCATIONAL QUALIFICATION</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Academic / Professional Qualification</td>
+        <td><input type="text" name="app_academic" placeholder="Academic Qualification" /></td>
+        <td><input type="text" name="app_professional" placeholder="Professional Qualification" /></td>
+        <td><input type="text" name="co_academic" placeholder="Academic Qualification" /></td>
+        <td><input type="text" name="co_professional" placeholder="Professional Qualification" /></td>
+      </tr>
+    </table>
+
+    <!-- FAMILY -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">FAMILY MEMBERS</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Minors (No.) / Adults (No.)</td>
+        <td><input type="number" name="app_minors" min="0" placeholder="Minors" /></td>
+        <td><input type="number" name="app_adults" min="0" placeholder="Adults" /></td>
+        <td><input type="number" name="co_minors" min="0" placeholder="Minors" /></td>
+        <td><input type="number" name="co_adults" min="0" placeholder="Adults" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of Family Members / No. of Dependents</td>
+        <td><input type="number" name="app_family" min="0" placeholder="Family Members" /></td>
+        <td><input type="number" name="app_dependents" min="0" placeholder="Dependents" /></td>
+        <td><input type="number" name="co_family" min="0" placeholder="Family Members" /></td>
+        <td><input type="number" name="co_dependents" min="0" placeholder="Dependents" /></td>
+      </tr>
+    </table>
+
+    <!-- OTHER INFO KYC -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">OTHER INFORMATION</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Pan Card/ GIR no. / Ration Card no.</td>
+        <td><input class="upper" type="text" name="app_pan" maxlength="10" /></td>
+        <td><input type="text" name="app_ration" /></td>
+        <td><input class="upper" type="text" name="co_pan" maxlength="10" /></td>
+        <td><input type="text" name="co_ration" /></td>
+      </tr>
+      <tr>
+        <td class="label">Voter Id Card no. / Passport no.</td>
+        <td><input type="text" name="app_voter" /></td>
+        <td><input type="text" name="app_passport" /></td>
+        <td><input type="text" name="co_voter" /></td>
+        <td><input type="text" name="co_passport" /></td>
+      </tr>
+      <tr>
+        <td class="label">Driving License no. / Office Identity Card no.</td>
+        <td><input type="text" name="app_dl" /></td>
+        <td><input type="text" name="app_oid" /></td>
+        <td><input type="text" name="co_dl" /></td>
+        <td><input type="text" name="co_oid" /></td>
+      </tr>
+      <tr>
+        <td class="label">Relationship between the Applicant &amp; Co-applicant</td>
+        <td colspan="4"><input type="text" name="app_co_relation" /></td>
+      </tr>
+    </table>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">2</div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">OTHER INFORMATION</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Age of Banking Relationship with UCO Bank</td>
+        <td class="choices" colspan="2">
+          <span>New Customer /</span>
+          <input type="number" name="app_bank_months" placeholder="Months" style="width:64px;display:inline-block;border-bottom:1px dotted #333" /> /
+          <input type="number" name="app_bank_years" placeholder="Years" style="width:64px;display:inline-block;border-bottom:1px dotted #333" />
+        </td>
+        <td class="choices" colspan="2">
+          <span>New Customer /</span>
+          <input type="number" name="co_bank_months" placeholder="Months" style="width:64px;display:inline-block;border-bottom:1px dotted #333" /> /
+          <input type="number" name="co_bank_years" placeholder="Years" style="width:64px;display:inline-block;border-bottom:1px dotted #333" />
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Whether you are guarantor of someone else? (√)</td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="app_guarantor" value="Yes" /> Yes</label>
+          <label><input type="radio" name="app_guarantor" value="No" checked /> No</label>
+        </td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="co_guarantor" value="Yes" /> Yes</label>
+          <label><input type="radio" name="co_guarantor" value="No" checked /> No</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">SB/Current a/c no. with UCO BANK (CBS Branch)</td>
+        <td colspan="2"><input type="text" name="app_sb" /></td>
+        <td colspan="2"><input type="text" name="co_sb" /></td>
+      </tr>
+    </table>
+
+    <!-- OCCUPATION -->
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">OCCUPATION PARTICULARS:-</td></tr>
+      <tr>
+        <th style="width:14%"></th>
+        <th colspan="2">Applicant</th>
+        <th colspan="2">Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Occupation (√)</td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="app_occ" value="Service" /> Service</label>
+          <label><input type="radio" name="app_occ" value="Business" /> Business</label>
+          <label><input type="radio" name="app_occ" value="Professional" /> Professional</label>
+          <label><input type="radio" name="app_occ" value="Self-employed" /> Self-employed</label>
+          <label><input type="radio" name="app_occ" value="Agriculture" /> Agriculture</label>
+          <label><input type="radio" name="app_occ" value="Retired" /> Retired</label>
+          <label><input type="radio" name="app_occ" value="House wife" /> House wife</label>
+          <label><input type="radio" name="app_occ" value="Student" /> Student</label>
+          <label><input type="radio" name="app_occ" value="Others" /> Others</label>
+        </td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="co_occ" value="Service" /> Service</label>
+          <label><input type="radio" name="co_occ" value="Business" /> Business</label>
+          <label><input type="radio" name="co_occ" value="Professional" /> Professional</label>
+          <label><input type="radio" name="co_occ" value="Self-employed" /> Self-employed</label>
+          <label><input type="radio" name="co_occ" value="Agriculture" /> Agriculture</label>
+          <label><input type="radio" name="co_occ" value="Retired" /> Retired</label>
+          <label><input type="radio" name="co_occ" value="House wife" /> House wife</label>
+          <label><input type="radio" name="co_occ" value="Student" /> Student</label>
+          <label><input type="radio" name="co_occ" value="Others" /> Others</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Designation / Department</td>
+        <td><input type="text" name="app_desig" /></td>
+        <td><input type="text" name="app_dept" /></td>
+        <td><input type="text" name="co_desig" /></td>
+        <td><input type="text" name="co_dept" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of years in Present Occupation / Emp / PF No.</td>
+        <td><input type="number" name="app_occ_yrs" min="0" step="0.5" /></td>
+        <td><input type="text" name="app_empf" /></td>
+        <td><input type="number" name="co_occ_yrs" min="0" step="0.5" /></td>
+        <td><input type="text" name="co_empf" /></td>
+      </tr>
+      <tr>
+        <td class="label">Date of Retirement / Retirement Age<br><span class="sub">(As per Employer's certificate)</span></td>
+        <td><input type="date" name="app_retire_dt" /></td>
+        <td><input type="number" name="app_retire_age" min="0" /></td>
+        <td><input type="date" name="co_retire_dt" /></td>
+        <td><input type="number" name="co_retire_age" min="0" /></td>
+      </tr>
+      <tr>
+        <td class="label">Name of the Employer / Business Organization</td>
+        <td colspan="2"><input type="text" name="app_employer" /></td>
+        <td colspan="2"><input type="text" name="co_employer" /></td>
+      </tr>
+      <tr>
+        <td class="label">Address of the Employer / Business Organization</td>
+        <td colspan="2"><textarea name="app_emp_addr" rows="2"></textarea></td>
+        <td colspan="2"><textarea name="co_emp_addr" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Village/Town/City / Post-Office</td>
+        <td><input type="text" name="app_emp_city" /></td>
+        <td><input type="text" name="app_emp_po" /></td>
+        <td><input type="text" name="co_emp_city" /></td>
+        <td><input type="text" name="co_emp_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_emp_dist" /></td>
+        <td><input type="text" name="app_emp_state" /></td>
+        <td><input type="text" name="co_emp_dist" /></td>
+        <td><input type="text" name="co_emp_state" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin / Phone</td>
+        <td><input type="text" name="app_emp_pin" maxlength="6" /></td>
+        <td><input type="tel" name="app_emp_phone" /></td>
+        <td><input type="text" name="co_emp_pin" maxlength="6" /></td>
+        <td><input type="tel" name="co_emp_phone" /></td>
+      </tr>
+      <tr>
+        <td class="label">Fax / E mail</td>
+        <td><input type="text" name="app_emp_fax" /></td>
+        <td><input type="email" name="app_emp_email" /></td>
+        <td><input type="text" name="co_emp_fax" /></td>
+        <td><input type="email" name="co_emp_email" /></td>
+      </tr>
+      <tr>
+        <td class="label">Nature of Employment (√)</td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="app_emp_nature" value="Transferable" /> Transferable</label>
+          <label><input type="radio" name="app_emp_nature" value="Non-Transferable" /> Non-Transferable</label>
+        </td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="co_emp_nature" value="Transferable" /> Transferable</label>
+          <label><input type="radio" name="co_emp_nature" value="Non-Transferable" /> Non-Transferable</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">No. of years in the present occupation</td>
+        <td colspan="2"><input type="number" name="app_occ_present_yrs" min="0" step="0.5" /></td>
+        <td colspan="2"><input type="number" name="co_occ_present_yrs" min="0" step="0.5" /></td>
+      </tr>
+    </table>
+
+    <!-- INCOME -->
+    <table class="form">
+      <tr><td colspan="3" class="sec-head">INCOME PARTICULARS:-</td></tr>
+      <tr>
+        <th style="width:40%"></th>
+        <th>Applicant</th>
+        <th>Co-Applicant</th>
+      </tr>
+      <tr>
+        <td class="label">Monthly Income from Occupation (A) Rs.</td>
+        <td><input type="number" name="app_incA" data-income min="0" step="0.01" /></td>
+        <td><input type="number" name="co_incA" data-income min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Other Regular Income per month (B) Rs. / Source</td>
+        <td>
+          <input type="number" name="app_incB" data-income min="0" step="0.01" placeholder="Rs." />
+          <input type="text" name="app_incB_src" placeholder="Source" />
+        </td>
+        <td>
+          <input type="number" name="co_incB" data-income min="0" step="0.01" placeholder="Rs." />
+          <input type="text" name="co_incB_src" placeholder="Source" />
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Total Monthly Income (C=A+B) Rs.</td>
+        <td><input type="number" name="app_incC" readonly /></td>
+        <td><input type="number" name="co_incC" readonly /></td>
+      </tr>
+      <tr>
+        <td class="label">Monthly Deductions / Expenses (D) Rs.</td>
+        <td><input type="number" name="app_incD" data-income min="0" step="0.01" /></td>
+        <td><input type="number" name="co_incD" data-income min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Net Income (E=C-D) Rs.</td>
+        <td><input type="number" name="app_incE" readonly /></td>
+        <td><input type="number" name="co_incE" readonly /></td>
+      </tr>
+      <tr>
+        <td class="label">Monthly Repayment (EMI) of any outstanding loan/s Rs.</td>
+        <td><input type="number" name="app_emi_exist" min="0" step="0.01" /></td>
+        <td><input type="number" name="co_emi_exist" min="0" step="0.01" /></td>
+      </tr>
+    </table>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">3</div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <!-- LOAN PARTICULARS -->
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">LOAN PARTICULARS</td></tr>
+      <tr>
+        <td class="label" style="width:22%">Purpose of Loan</td>
+        <td>
+          <strong>a) Purchase</strong>
+          <div class="choices" style="margin:4px 0 8px">
+            <label><input type="checkbox" name="purpose_purchase" value="1" /> 1. Independent house/ready built flat for residential purpose</label><br />
+            <label><input type="checkbox" name="purpose_purchase" value="2" /> 2. Old house/flat not more than 30 years old &amp; free from tenancy</label><br />
+            <label><input type="checkbox" name="purpose_purchase" value="3" /> 3. Flat from Regd. Co-op Society</label><br />
+            <label><input type="checkbox" name="purpose_purchase" value="4" /> 4. Flat from Builders</label><br />
+            <label><input type="checkbox" name="purpose_purchase" value="5" /> 5. Purchase of Land from Urban Development Authorities/Govt. Bodies</label>
+          </div>
+          <div class="choices">
+            <div><strong>b) Construction</strong>
+              <label><input type="radio" name="purpose_b" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_b" value="No" /> No</label>
+            </div>
+            <div><strong>c) Extension/Repair/Renovation</strong>
+              <label><input type="radio" name="purpose_c" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_c" value="No" /> No</label>
+            </div>
+            <div><strong>d) Takeover</strong>
+              <label><input type="radio" name="purpose_d" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_d" value="No" /> No</label>
+            </div>
+            <div><strong>e) Furnishing</strong>
+              <label><input type="radio" name="purpose_e" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_e" value="No" /> No</label>
+            </div>
+            <div><strong>f) Shelter in Old Age Home</strong>
+              <label><input type="radio" name="purpose_f" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_f" value="No" /> No</label>
+            </div>
+            <div><strong>g) Shelter against Liquid Securities</strong>
+              <label><input type="radio" name="purpose_g" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_g" value="No" /> No</label>
+            </div>
+            <div><strong>h) Second Shelter Loan for Extension/Repair/Renovation</strong>
+              <label><input type="radio" name="purpose_h" value="Yes" /> Yes</label>
+              <label><input type="radio" name="purpose_h" value="No" /> No</label>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- REQUIREMENT & SOURCE -->
+    <div style="border:1px solid #222;margin-bottom:10px">
+      <div class="sec-head" style="border-bottom:1px solid #222;padding:4px 6px;background:#e8e8e8;font-weight:700">REQUIREMENT &amp; SOURCE OF FUND</div>
+      <div class="funds-wrap" style="border:none;margin:0">
+        <div>
+          <h4>Estimate of Funds Requirement — Amount in Rupees</h4>
+          <table class="form">
+            <tr><td style="width:6%">1.</td><td>Proposed Purchase price of Land from Urban Development Authorities/Govt. Bodies only</td><td style="width:28%"><input type="number" name="req_1" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>2.</td><td>Total Purchase price of House/Flat</td><td><input type="number" name="req_2" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>3.</td><td>Construction cost of House</td><td><input type="number" name="req_3" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>4.</td><td>Cost of Repair/Extension/Renovation</td><td><input type="number" name="req_4" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>5.</td><td>Cost of Registration</td><td><input type="number" name="req_5" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>6.</td><td>Repayment of Housing Loan as takeover from other Bank/FIs</td><td><input type="number" name="req_6" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>7.</td><td>Cost of Furnishing</td><td><input type="number" name="req_7" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>8.</td><td>Shelter for Old Age Home</td><td><input type="number" name="req_8" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>9.</td><td>Shelter against Liquid Securities</td><td><input type="number" name="req_9" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>10.</td><td>Insurance Charges (one time)</td><td><input type="number" name="req_10" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>11.</td><td>Amount already spent</td><td><input type="number" name="req_11" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td colspan="2"><strong>A. Total (1 to 10)-(11)</strong></td><td><input type="number" name="req_totalA" readonly /></td></tr>
+          </table>
+        </div>
+        <div>
+          <h4>Estimate of sources to meet Requirement of Funds — Amount in Rupees</h4>
+          <table class="form">
+            <tr><td style="width:6%">1.</td><td>NSC/KVP/FDRS</td><td style="width:32%"><input type="number" name="src_1" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>2.</td><td>SB Deposits</td><td><input type="number" name="src_2" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>3.</td><td>Surrender Value of LICI Certificate</td><td><input type="number" name="src_3" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>4.</td><td>Other Source <input type="text" name="src_4_spec" placeholder="(Specify)" style="border-bottom:1px dotted #333;width:55%" /></td><td><input type="number" name="src_4" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td>5.</td><td>Loan Applied From UCO Bank</td><td><input type="number" name="src_5" data-fund min="0" step="0.01" /></td></tr>
+            <tr><td colspan="2"><strong>B. Total (1 to 5)</strong></td><td><input type="number" name="src_totalB" readonly /></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p id="fundsNote" class="note-line"></p>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">OTHER INFORMATION</td></tr>
+      <tr>
+        <td class="label" style="width:55%">1. Proposed Repayment Period (Months)</td>
+        <td><input type="number" name="repay_months" min="1" /></td>
+      </tr>
+      <tr>
+        <td class="label">2. Proposed Moratorium Period within the above Repayment Period (Months)</td>
+        <td><input type="number" name="moratorium" min="0" /></td>
+      </tr>
+      <tr>
+        <td class="label">3. Rate of interest opted</td>
+        <td class="choices">
+          <label><input type="radio" name="roi" value="Fixed" /> Fixed</label>
+          <label><input type="radio" name="roi" value="Floating" /> Floating</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">4. Proposed Equated Monthly Instalment Rs.</td>
+        <td><input type="number" name="proposed_emi" min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">5. Proposed Equated Monthly Instalment (EMI) for Term Loan</td>
+        <td class="choices">
+          <label><input type="radio" name="emi_mode" value="Deduction from monthly salary" /> Deduction from monthly salary</label>
+          <label><input type="radio" name="emi_mode" value="Auto Recovery" /> Auto Recovery</label>
+          <label><input type="radio" name="emi_mode" value="NACH" /> NACH</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">6. Amount of Instalment the borrower/ co-applicant can pay Rs. Per month</td>
+        <td><input type="number" name="can_pay" min="0" step="0.01" /></td>
+      </tr>
+    </table>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">4</div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <!-- PROPERTY -->
+    <table class="form">
+      <tr><td colspan="4" class="sec-head">PARTICULARS OF THE IMMOVABLE PROPERTY OFFERED AS SECURITY</td></tr>
+      <tr>
+        <td class="label" style="width:30%">Name of the present owner/s of the property</td>
+        <td colspan="3"><input type="text" name="prop_owner" /></td>
+      </tr>
+      <tr>
+        <td class="label">Description of the property</td>
+        <td colspan="3"><textarea name="prop_desc" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Location of the property (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_loc" value="Metro" /> Metro</label>
+          <label><input type="radio" name="prop_loc" value="Urban" /> Urban</label>
+          <label><input type="radio" name="prop_loc" value="Semi-Urban" /> Semi-Urban</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Marketability (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_mkt" value="Very Good" /> Very Good</label>
+          <label><input type="radio" name="prop_mkt" value="Good" /> Good</label>
+          <label><input type="radio" name="prop_mkt" value="Fair" /> Fair</label>
+          <label><input type="radio" name="prop_mkt" value="Poor" /> Poor</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Area of the Land</td>
+        <td><input type="text" name="prop_land" /></td>
+        <td class="label">Built up area of the Building, if any (sq.ft.)</td>
+        <td><input type="number" name="prop_builtup" min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Age of the Building</td>
+        <td colspan="3"><input type="number" name="prop_age" min="0" style="width:100px;display:inline-block" /> years</td>
+      </tr>
+      <tr>
+        <td class="label">POSTAL ADDRESS OF THE PROPERTY<br><span class="sub">(Holding/ Premises no./Flat/ floor no. Street, Ward no. etc.)</span></td>
+        <td colspan="3"><textarea name="prop_addr" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Village/Town / City</td>
+        <td><input type="text" name="prop_village" /></td>
+        <td><input type="text" name="prop_city" placeholder="City" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat / Post-Office</td>
+        <td><input type="text" name="prop_muni" /></td>
+        <td><input type="text" name="prop_po" placeholder="Post-Office" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Police Station / District</td>
+        <td><input type="text" name="prop_ps" /></td>
+        <td><input type="text" name="prop_dist" placeholder="District" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">State / Pin Code</td>
+        <td><input type="text" name="prop_state" /></td>
+        <td><input type="text" name="prop_pin" maxlength="6" placeholder="Pin Code" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Property Schedule — Title Deed No. / Book no</td>
+        <td><input type="text" name="prop_deed" /></td>
+        <td><input type="text" name="prop_book" placeholder="Book no" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Volume No / Page No</td>
+        <td><input type="text" name="prop_vol" /></td>
+        <td><input type="text" name="prop_page" placeholder="Page No" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Year of Registration/Purchase / Registry Office</td>
+        <td><input type="text" name="prop_year" /></td>
+        <td><input type="text" name="prop_registry" placeholder="Registry Office" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Purchase Price Rs. / Survey/Circle/Mouza</td>
+        <td><input type="number" name="prop_price" min="0" step="0.01" /></td>
+        <td><input type="text" name="prop_survey" placeholder="Survey/Circle/Mouza" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">JL No / Khatian no</td>
+        <td><input type="text" name="prop_jl" /></td>
+        <td><input type="text" name="prop_khatian" placeholder="Khatian no" /></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Dag/plot no / Class of Land</td>
+        <td><input type="text" name="prop_dag" /></td>
+        <td><input type="text" name="prop_class" placeholder="Class of Land" /></td>
+        <td></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">OTHER INFORMATION (For the Immovable Property Offered as Security)</td></tr>
+      <tr>
+        <td class="label" style="width:60%">Monthly Maintenance Cost of the Properties (Monthly fixed costs like Maintenance Costs, Property Insurance (pro-rata), property taxes etc.) Rs.</td>
+        <td><input type="number" name="prop_maint" min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Name of the Vendor/builder/developer</td>
+        <td><input type="text" name="prop_vendor" /></td>
+      </tr>
+      <tr>
+        <td class="label">Do you propose for Rent the dwelling unit?</td>
+        <td class="choices">
+          <label><input type="radio" name="prop_rent" value="Yes" /> Yes</label>
+          <label><input type="radio" name="prop_rent" value="No" /> No</label>
+          <span data-show-when="prop_rent=Yes">
+            &nbsp; If yes amount of rent expected per month Rs.
+            <input type="number" name="prop_rent_amt" min="0" step="0.01" style="width:120px;display:inline-block;border-bottom:1px dotted #333" />
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Are you sole owner of the dwelling unit?</td>
+        <td class="choices"><label><input type="radio" name="prop_sole" value="Yes" /> Yes</label><label><input type="radio" name="prop_sole" value="No" /> No</label></td>
+      </tr>
+      <tr>
+        <td class="label">Is the Legal title to the dwelling unit clear?</td>
+        <td class="choices"><label><input type="radio" name="prop_title" value="Yes" /> Yes</label><label><input type="radio" name="prop_title" value="No" /> No</label></td>
+      </tr>
+      <tr>
+        <td class="label">Whether Bank is able to obtain 1st mortgage of dwelling unit?</td>
+        <td class="choices"><label><input type="radio" name="prop_mort" value="Yes" /> Yes</label><label><input type="radio" name="prop_mort" value="No" /> No</label></td>
+      </tr>
+      <tr>
+        <td class="label">Whether you want to avail housing loan with Life Risk/Accident Benefit</td>
+        <td class="choices"><label><input type="radio" name="prop_life" value="Yes" /> Yes</label><label><input type="radio" name="prop_life" value="No" /> No</label> <span class="sub">(Yes both 7 &amp; 8)</span></td>
+      </tr>
+      <tr>
+        <td class="label">Whether you want to avail housing loan with Accident Benefit/ House Risk</td>
+        <td class="choices"><label><input type="radio" name="prop_acc" value="Yes" /> Yes</label><label><input type="radio" name="prop_acc" value="No" /> No</label> <span class="sub">(Yes both 7 &amp; 8)</span></td>
+      </tr>
+    </table>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">5</div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <!-- COLLATERAL -->
+    <table class="form">
+      <tr><td colspan="3" class="sec-head">PARTICULARS OF COLLATERAL SECURITIES OFFERED</td></tr>
+      <tr><td colspan="3"><strong>A. Personal guarantee offered, if any</strong></td></tr>
+      <tr>
+        <th style="width:6%">#</th>
+        <th>Name of the Guarantor</th>
+        <th>Nature of Relationship with the applicant/s, if any</th>
+      </tr>
+      <tr><td>1</td><td><input type="text" name="guar1_name" /></td><td><input type="text" name="guar1_rel" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="guar2_name" /></td><td><input type="text" name="guar2_rel" /></td></tr>
+      <tr><td colspan="3"><strong>B. Collateral Securities offered, if any</strong></td></tr>
+      <tr>
+        <th>#</th>
+        <th>Description of Collateral Securities offered</th>
+        <th>Present value of Collateral Securities</th>
+      </tr>
+      <tr><td>1</td><td><input type="text" name="coll1_desc" /></td><td>Rs <input type="number" name="coll1_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="coll2_desc" /></td><td>Rs <input type="number" name="coll2_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+      <tr><td>3</td><td><input type="text" name="coll3_desc" /></td><td>Rs <input type="number" name="coll3_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+    </table>
+
+    <!-- DECLARATION -->
+    <div class="sec-head" style="border:1px solid #222;border-bottom:none;padding:4px 6px;background:#e8e8e8;font-weight:700">DECLARATION</div>
+    <div class="decl" style="border-top:none;margin-bottom:0">
+      <p>I/We declare that all particulars and information given in the application form are true, correct and complete and that they shall form the basis of loan under UCO Home Loan Scheme to be availed from UCO Bank.</p>
+      <p>I/We confirm that we have had no insolvency proceedings against me/us nor have I/we ever been adjudicated /insolvent.</p>
+      <p>I/we also agree to UCO Bank making enquiries in respect of the loan application made by me/us.</p>
+      <p>I/We further agree that my/our loan if sanctioned shall be governed by the rules of UCO Bank which may be in force from time to time.</p>
+      <label class="accept no-print"><input type="checkbox" name="declare" required /> I / We agree to the above declaration.</label>
+      <div class="sign-row">
+        <div>
+          <div class="box">(Applicant's Signature)</div>
+          <label>Name <input class="upper" type="text" name="app_sign" required /></label>
+          <label>Date:- <input type="date" name="app_sign_date" data-today required /></label>
+          <label>Place:- <input type="text" name="app_sign_place" required /></label>
+        </div>
+        <div>
+          <div class="box">(Co-Applicant's Signature)</div>
+          <label>Name <input class="upper" type="text" name="co_sign" /></label>
+          <label>Date:- <input type="date" name="co_sign_date" data-today /></label>
+          <label>Place:- <input type="text" name="co_sign_place" /></label>
+        </div>
+      </div>
+      <p class="footer-note">List of Enclosure:- As per Annexure II</p>
+    </div>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">6</div>
+    </div>
+
+    <!-- PAGE 7 — Annexure II -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <!-- Annexure II checklist -->
+    <div class="checklist" style="margin-top:4px">
+      <div class="sec-head" style="margin:-5px -6px 6px;padding:3px 6px;border-bottom:1px solid #000;font-weight:700">Annexure II — LIST OF DOCUMENTS TO BE SUBMITTED BY THE APPLICANT</div>
+      <h4>(A) Statement of means / Photographs</h4>
+      <label><input type="checkbox" name="doc_means" /> Statement of means of Applicant/s (format enclosed)</label>
+      <label><input type="checkbox" name="doc_photos" /> Two passport size photographs of Applicant/s</label>
+      <h4>(B) Proof of Identity/Age</h4>
+      <label><input type="checkbox" name="doc_ration" /> 1. Ration Card</label>
+      <label><input type="checkbox" name="doc_voter" /> 2. Voter's Identity Card</label>
+      <label><input type="checkbox" name="doc_pan" /> 3. PAN Card</label>
+      <label><input type="checkbox" name="doc_pp" /> 4. Pass Port</label>
+      <label><input type="checkbox" name="doc_dl" /> 5. Driving Licence &nbsp;<em>(Any one of 1–5 compulsory)</em></label>
+      <label><input type="checkbox" name="doc_oid" /> 6. Office Identity Card</label>
+      <label><input type="checkbox" name="doc_birth" /> 7. Birth Certificate</label>
+      <label><input type="checkbox" name="doc_slc" /> 8. School Leaving Certificate &nbsp;<em>(Any one of 6–8 compulsory)</em></label>
+      <label><input type="checkbox" name="doc_bank" /> 9. Bank's Pass Book/ Statement of accounts for last six months <strong>(COMPULSORY)</strong></label>
+      <h4>(C) Proof of Employment/Income</h4>
+      <label><input type="checkbox" name="doc_evc" /> 1. Employment Verification Certificate</label>
+      <label><input type="checkbox" name="doc_salary" /> 2. Salary Slip for the last three months</label>
+      <label><input type="checkbox" name="doc_f16" /> 3. Form 16 issued by the office</label>
+      <label><input type="checkbox" name="doc_itr" /> 4. Income Tax Return/Assessment Order</label>
+      <h4>(D) Proof of undertaking the business (Non-Salaried)</h4>
+      <label><input type="checkbox" name="doc_trade" /> a) Trade license</label>
+      <label><input type="checkbox" name="doc_ca" /> b) The statement of accounts (CA/CC)</label>
+      <label><input type="checkbox" name="doc_fin" /> c) Financial statements</label>
+      <h4>(E) Documents for Take Over Loans</h4>
+      <label><input type="checkbox" name="doc_to1" /> 1. Statement of Loan account with other bank/institution</label>
+      <label><input type="checkbox" name="doc_to2" /> 2. Copy of the sanction advice issued by the bank/institution</label>
+      <h4>(F) Additional documents</h4>
+      <label><input type="checkbox" name="doc_add" /> Additional documents, if any, as per the terms &amp; Conditions of UCO Home Loan Scheme as well as norms &amp; guidelines of the Bank.</label>
+      <p class="sub" style="margin:6px 0 2px;font-weight:700">** Submission of Bank's Pass Book / Statement of accounts (of both for Applicant/s and Guarantor/s) for last six month is COMPULSORY.</p>
+    </div>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">7</div>
+    </div>
+
+    <!-- PAGE 8 — documents after in-principle sanction (as original) -->
+    <div class="a4-page">
+    <div class="brand-center" style="margin-bottom:6px"><img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" /></div>
+    <div class="checklist" style="margin-top:4px">
+      <div class="sec-head" style="margin:-5px -6px 6px;padding:3px 6px;border-bottom:1px solid #000;font-weight:700">DOCUMENTS TO BE SUBMITTED BY THE APPLICANT AFTER RECEIVING "IN PRINCIPLE SANCTION" LETTER</div>
+
+      <h4>(I) FOR PURCHASE/REPAIR/EXTENSION</h4>
+      <label><input type="checkbox" name="doc_ips_1" /> 1) Agreement for sale/Allotment Letter</label>
+      <label><input type="checkbox" name="doc_ips_2" /> 2) Mother Title deed/Link Deed of the Property</label>
+      <label><input type="checkbox" name="doc_ips_3" /> 3) Sanction Plan issued by Corporation/Municipality/Panchayat Authority</label>
+      <label><input type="checkbox" name="doc_ips_4" /> 4) Receipt of initial Payment made to the seller for executing the agreement for sale</label>
+      <label><input type="checkbox" name="doc_ips_5" /> 5) Certificate from the Bank's empanelled Chartered Engineer regarding the age of the house/flat and its residual life in case of repurchase</label>
+
+      <h4>(II) FOR CONSTRUCTION</h4>
+      <label><input type="checkbox" name="doc_con_1" /> 1) Title Deed of the Land</label>
+      <label><input type="checkbox" name="doc_con_2" /> 2) Mutation Certificate</label>
+      <label><input type="checkbox" name="doc_con_3" /> 3) In case the land has been Inherited, Gift Deed/Partition Deed</label>
+      <label><input type="checkbox" name="doc_con_4" /> 4) Sanction Plan valid for Implementation</label>
+      <label><input type="checkbox" name="doc_con_5" /> 5) Estimate for Construction by Civil Engineer or Approved Valuer of Corporation /Municipality</label>
+      <label><input type="checkbox" name="doc_con_6" /> 6) Statement of Expenditure Incurred for Construction so far</label>
+
+      <h4>(III) FOR TAKE OVER (copies to be submitted)</h4>
+      <label><input type="checkbox" name="doc_tk_1" /> 1) Title Deed of the land in case house constructed</label>
+      <label><input type="checkbox" name="doc_tk_2" /> 2) Mutation Certificate</label>
+      <label><input type="checkbox" name="doc_tk_3" /> 3) Deed of conveyance in case of Purchase of flat/house</label>
+      <label><input type="checkbox" name="doc_tk_4" /> 4) Sanction Plan</label>
+      <label><input type="checkbox" name="doc_tk_5" /> 5) Municipal Tax Receipt</label>
+      <label><input type="checkbox" name="doc_tk_6" /> 6) Parcha</label>
+      <label><input type="checkbox" name="doc_tk_7" /> 7) Any other document submitted to the Bank for creation of Mortgage</label>
+
+      <h4>(IV) COMMON DOCUMENT</h4>
+      <label><input type="checkbox" name="doc_cm_1" /> 1) Mutation Certificate in the name of the present owner (Municipal/BLRO)</label>
+      <label><input type="checkbox" name="doc_cm_2" /> 2) Mortgage Permission from the Housing Board/ Co-operative Society</label>
+      <label><input type="checkbox" name="doc_cm_3" /> 3) Parcha, Municipal Tax Receipt</label>
+
+      <h4>(V) DOCUMENTS TO BE OBTAINED BY THE BRANCH BEFORE FINAL SANCTION</h4>
+      <p class="sub" style="margin:2px 0 4px">In addition to the above documents (mentioned under Part A &amp; B) above the Branch should also obtain the following:</p>
+      <label><input type="checkbox" name="doc_br_1" /> 1) Legal opinion/Search Certificate/Certificate on the Marketability of the property to be financed.</label>
+      <label><input type="checkbox" name="doc_br_2" /> 2) Certificate from the Bank's Empanelled Chartered Engineer/Valuer regarding the age of the house/Flat and its residual life in case of Repurchase</label>
+      <label><input type="checkbox" name="doc_br_3" /> 3) Estimate of the cost of construction/repair/extension from the Bank's Empanelled Valuer/Chartered Engineer where the amount of loan is above Rs. 10 Lakh</label>
+    </div>
+    <div class="a4-page-foot">Application form - UCO Home Loan Scheme</div>
+    <div class="a4-page-no">8</div>
+    </div>
+  </form>
+
+  <div id="toast" class="toast no-print" hidden></div>
+  <script src="export-filled-pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annexure-IV | UCO Corporate Home Loan Application</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <a href="index.html">All forms</a>
+      <a href="home-loan.html">Home Loan</a>
+      <a href="topup-loan.html">Top Up</a>
+      <a href="corporate-loan.html" class="active">Corporate</a>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-ghost" id="btnSave">Save Draft</button>
+      <button type="button" class="btn btn-ghost" id="btnLoad">Load Draft</button>
+      <button type="button" class="btn btn-danger" id="btnClear">Clear</button>
+      <button type="button" class="btn btn-ghost" id="btnSelectedOnly" data-on="0">Selected Only</button>
+      <button type="button" class="btn btn-ghost" id="btnPreview">Preview A4</button>
+      <button type="button" class="btn" id="btnPrint">Print HTML</button>
+      <button type="button" class="btn btn-accent" id="btnExportPdf">Download PDF</button>
+      <button type="submit" form="loanForm" class="btn">Validate</button>
+    </div>
+  </div>
+
+  <form id="loanForm" class="sheet" data-storage-key="uco_corporate_loan_v2" data-scheme="corporate" data-manual-pages="1" novalidate>
+    <div class="a4-page">
+    <div class="form-top">
+      <div class="addr-block">
+        <p>To</p>
+        <p>The Manager</p>
+        <p>UCO Bank</p>
+        <p><span class="branch-line"><input type="text" name="branchName" required placeholder="................" /> Branch</span></p>
+      </div>
+      <div class="brand-center">
+        <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" />
+      </div>
+      <div class="photos">
+        <div class="annexure-tag" style="position:static;text-align:right;margin-bottom:2px;width:100%">Annexure-IV</div>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Director</em></span><input type="file" accept="image/*" /></label>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Director</em></span><input type="file" accept="image/*" /></label>
+      </div>
+    </div>
+    <p style="margin:2px 0 4px">Sir / Madam,</p>
+
+    <p class="subject">Sub: - Application for Term loan under UCO Corporate Home Loan Scheme</p>
+
+    <p class="intro">
+      I / We apply for sanction of a term loan limit of Rs
+      <input class="fill" type="number" name="loanAmount" min="0" required />
+      in favour of M/S
+      <input class="fill" type="text" name="inFavourOf" required style="width:220px" />
+      under UCO Corporate Home Loan Scheme and furnish below the necessary information &amp; relevant particulars:-
+    </p>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">DETAILS OF COMPANY</td></tr>
+      <tr>
+        <td class="label" style="width:8%">1.</td>
+        <td><strong>NAME OF THE COMPANY</strong><br /><input class="upper" type="text" name="co_name" required /></td>
+      </tr>
+      <tr>
+        <td class="label">2.</td>
+        <td><strong>DATE OF COMMENCEMENT / INCORPORATION</strong><br /><input type="date" name="co_incorp" /></td>
+      </tr>
+      <tr>
+        <td class="label">3.</td>
+        <td><strong>CONSTITUTION</strong><br /><input type="text" name="co_constitution" placeholder="e.g. Private Limited / Public Limited / LLP" /></td>
+      </tr>
+      <tr>
+        <td class="label">4.</td>
+        <td><strong>NATURE OF BUSINESS / ACTIVITY</strong><br /><input type="text" name="co_nature" /></td>
+      </tr>
+      <tr>
+        <td class="label">5.</td>
+        <td>
+          <strong>REGISTERED &amp; BUSINESS ADDRESS</strong>
+          <table class="form" style="margin-top:4px">
+            <tr>
+              <td style="width:8%">1.</td>
+              <td>
+                <textarea name="addr1" rows="2" placeholder="Registered Address"></textarea>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-top:4px">
+                  <input type="tel" name="addr1_phone" placeholder="Phone" />
+                  <input type="tel" name="addr1_mobile" placeholder="Mobile" />
+                  <input type="text" name="addr1_fax" placeholder="Fax" />
+                  <input type="email" name="addr1_email" placeholder="Email" />
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>2.</td>
+              <td>
+                <textarea name="addr2" rows="2" placeholder="Business Address"></textarea>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-top:4px">
+                  <input type="tel" name="addr2_phone" placeholder="Phone" />
+                  <input type="tel" name="addr2_mobile" placeholder="Mobile" />
+                  <input type="text" name="addr2_fax" placeholder="Fax" />
+                  <input type="email" name="addr2_email" placeholder="Email" />
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">6.</td>
+        <td><strong>PAN NO.</strong><br /><input class="upper" type="text" name="co_pan" maxlength="10" /></td>
+      </tr>
+      <tr>
+        <td class="label">7.</td>
+        <td><strong>CIN NO.</strong><br /><input class="upper" type="text" name="co_cin" /></td>
+      </tr>
+      <tr>
+        <td class="label">8.</td>
+        <td><strong>TIN NO.</strong><br /><input type="text" name="co_tin" /></td>
+      </tr>
+      <tr>
+        <td class="label">9.</td>
+        <td>
+          <strong>BUSINESS PERFORMANCE FOR THE LAST 3 YEARS (ENCLOSE THE PROOF)</strong>
+          <span class="sub"> (Amount in Lakh)</span>
+          <table class="form" style="margin-top:4px">
+            <tr>
+              <th>Years</th>
+              <th>Net-worth</th>
+              <th>Gross Revenue/Sales</th>
+              <th>PAT</th>
+              <th>Depreciations</th>
+              <th>Cash Accruals</th>
+            </tr>
+            <tr>
+              <td><input type="text" name="perf1_year" placeholder="YYYY-YY" /></td>
+              <td><input type="number" name="perf1_nw" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf1_sales" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf1_pat" step="0.01" /></td>
+              <td><input type="number" name="perf1_dep" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf1_cash" step="0.01" /></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="perf2_year" placeholder="YYYY-YY" /></td>
+              <td><input type="number" name="perf2_nw" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf2_sales" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf2_pat" step="0.01" /></td>
+              <td><input type="number" name="perf2_dep" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf2_cash" step="0.01" /></td>
+            </tr>
+            <tr>
+              <td><input type="text" name="perf3_year" placeholder="YYYY-YY" /></td>
+              <td><input type="number" name="perf3_nw" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf3_sales" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf3_pat" step="0.01" /></td>
+              <td><input type="number" name="perf3_dep" min="0" step="0.01" /></td>
+              <td><input type="number" name="perf3_cash" step="0.01" /></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">10.</td>
+        <td>
+          <strong>PARTICULARS OF DIRECTORS</strong>
+          <table class="form" style="margin-top:4px">
+            <tr>
+              <th style="width:4%">#</th>
+              <th>Name</th>
+              <th style="width:8%">Age</th>
+              <th>Qualification</th>
+              <th>Networth</th>
+              <th>DIN</th>
+              <th>Address</th>
+              <th>Phone No.</th>
+            </tr>
+            <tr>
+              <td>A.</td>
+              <td><input class="upper" type="text" name="dirA_name" /></td>
+              <td><input type="number" name="dirA_age" min="0" /></td>
+              <td><input type="text" name="dirA_qual" /></td>
+              <td><input type="number" name="dirA_nw" min="0" step="0.01" /></td>
+              <td><input type="text" name="dirA_din" /></td>
+              <td><input type="text" name="dirA_addr" /></td>
+              <td><input type="tel" name="dirA_phone" /></td>
+            </tr>
+            <tr>
+              <td>B.</td>
+              <td><input class="upper" type="text" name="dirB_name" /></td>
+              <td><input type="number" name="dirB_age" min="0" /></td>
+              <td><input type="text" name="dirB_qual" /></td>
+              <td><input type="number" name="dirB_nw" min="0" step="0.01" /></td>
+              <td><input type="text" name="dirB_din" /></td>
+              <td><input type="text" name="dirB_addr" /></td>
+              <td><input type="tel" name="dirB_phone" /></td>
+            </tr>
+            <tr>
+              <td>C.</td>
+              <td><input class="upper" type="text" name="dirC_name" /></td>
+              <td><input type="number" name="dirC_age" min="0" /></td>
+              <td><input type="text" name="dirC_qual" /></td>
+              <td><input type="number" name="dirC_nw" min="0" step="0.01" /></td>
+              <td><input type="text" name="dirC_din" /></td>
+              <td><input type="text" name="dirC_addr" /></td>
+              <td><input type="tel" name="dirC_phone" /></td>
+            </tr>
+            <tr>
+              <td>D.</td>
+              <td><input class="upper" type="text" name="dirD_name" /></td>
+              <td><input type="number" name="dirD_age" min="0" /></td>
+              <td><input type="text" name="dirD_qual" /></td>
+              <td><input type="number" name="dirD_nw" min="0" step="0.01" /></td>
+              <td><input type="text" name="dirD_din" /></td>
+              <td><input type="text" name="dirD_addr" /></td>
+              <td><input type="tel" name="dirD_phone" /></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">11.</td>
+        <td><strong>External Rating as per latest availed balance sheet</strong><br /><input type="text" name="ext_rating" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">OTHER INFORMATION</td></tr>
+      <tr>
+        <td class="label" style="width:45%">Age of Banking Relationship with UCO Bank</td>
+        <td class="choices">
+          <label><input type="radio" name="bankrel" value="New Customer" checked /> New Customer</label>
+          <label><input type="radio" name="bankrel" value="Existing" /> Existing with</label>
+          <input type="number" name="bankrel_years" min="0" step="0.5" placeholder="years" style="width:80px;display:inline-block;border-bottom:1px dotted #333" /> years Relationship
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Details of A/c with UCO Bank</td>
+        <td><input type="text" name="uco_ac_details" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="8" class="sec-head">EXISTING CREDIT FACILITIES &nbsp;<span class="sub">(Amount in Lakh)</span></td></tr>
+      <tr>
+        <th>Type of Facilities</th>
+        <th>Limit Sanctioned</th>
+        <th>Outstanding As on</th>
+        <th>Presently Banking With us</th>
+        <th>Security lodged Primary/collateral</th>
+        <th>IRAC Status</th>
+        <th>ROI</th>
+        <th>Repayment Terms</th>
+      </tr>
+      <tr>
+        <td>Overdraft</td>
+        <td><input type="number" name="od_limit" min="0" step="0.01" /></td>
+        <td><input type="number" name="od_os" min="0" step="0.01" /></td>
+        <td><input type="text" name="od_withus" /></td>
+        <td><input type="text" name="od_sec" /></td>
+        <td><input type="text" name="od_irac" /></td>
+        <td><input type="text" name="od_roi" /></td>
+        <td><input type="text" name="od_repay" /></td>
+      </tr>
+      <tr>
+        <td>Cash Credit</td>
+        <td><input type="number" name="cc_limit" min="0" step="0.01" /></td>
+        <td><input type="number" name="cc_os" min="0" step="0.01" /></td>
+        <td><input type="text" name="cc_withus" /></td>
+        <td><input type="text" name="cc_sec" /></td>
+        <td><input type="text" name="cc_irac" /></td>
+        <td><input type="text" name="cc_roi" /></td>
+        <td><input type="text" name="cc_repay" /></td>
+      </tr>
+      <tr>
+        <td>Term Loan</td>
+        <td><input type="number" name="tl_limit" min="0" step="0.01" /></td>
+        <td><input type="number" name="tl_os" min="0" step="0.01" /></td>
+        <td><input type="text" name="tl_withus" /></td>
+        <td><input type="text" name="tl_sec" /></td>
+        <td><input type="text" name="tl_irac" /></td>
+        <td><input type="text" name="tl_roi" /></td>
+        <td><input type="text" name="tl_repay" /></td>
+      </tr>
+      <tr>
+        <td>LC/BG</td>
+        <td><input type="number" name="lc_limit" min="0" step="0.01" /></td>
+        <td><input type="number" name="lc_os" min="0" step="0.01" /></td>
+        <td><input type="text" name="lc_withus" /></td>
+        <td><input type="text" name="lc_sec" /></td>
+        <td><input type="text" name="lc_irac" /></td>
+        <td><input type="text" name="lc_roi" /></td>
+        <td><input type="text" name="lc_repay" /></td>
+      </tr>
+      <tr>
+        <td>Any other Facility</td>
+        <td><input type="number" name="oth_limit" min="0" step="0.01" /></td>
+        <td><input type="number" name="oth_os" min="0" step="0.01" /></td>
+        <td><input type="text" name="oth_withus" /></td>
+        <td><input type="text" name="oth_sec" /></td>
+        <td><input type="text" name="oth_irac" /></td>
+        <td><input type="text" name="oth_roi" /></td>
+        <td><input type="text" name="oth_repay" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">PURPOSE OF LOAN / PROJECT</td></tr>
+      <tr>
+        <td class="label" style="width:30%">Purpose of Loan</td>
+        <td class="choices">
+          <label><input type="checkbox" name="corp_purpose" value="1" /> 1. Purchase of House/flat for residential purpose</label><br />
+          <label><input type="checkbox" name="corp_purpose" value="2" /> 2. Construction of Dwelling Unit</label><br />
+          <label><input type="checkbox" name="corp_purpose" value="3" /> 3. Guest House</label><br />
+          <label><input type="checkbox" name="corp_purpose" value="4" /> 4. Transit Homes</label>
+        </td>
+      </tr>
+      <tr><td class="label">No. of Dwelling Units</td><td><input type="number" name="dwellings" min="0" /></td></tr>
+      <tr><td class="label">Amount of loan Applied</td><td><input type="number" name="applied_amt" min="0" step="0.01" /></td></tr>
+      <tr><td class="label">Margin Proposed</td><td><input type="text" name="margin" /></td></tr>
+      <tr><td class="label">Proposed Repayment Period</td><td><input type="text" name="repay_period" /></td></tr>
+    </table>
+
+    <div style="border:1px solid #222;margin-bottom:10px">
+      <div class="sec-head" style="border-bottom:1px solid #222;padding:4px 6px;background:#e8e8e8;font-weight:700">DETAILS OF PROJECT COST (BUILDING)</div>
+      <div class="funds-wrap" style="border:none;margin:0">
+        <div>
+          <h4>A. FOR CONSTRUCTION</h4>
+          <table class="form">
+            <tr><td style="width:6%">1.</td><td>Purchase price of land</td><td style="width:28%">Rs <input type="number" name="const_land" min="0" step="0.01" style="width:80%;display:inline-block" /></td></tr>
+            <tr><td>2.</td><td>Estimate Cost of Construction<br><span class="sub">*Add — To be considered only in case of loan for construction of building thereon</span></td><td>Rs <input type="number" name="const_est" min="0" step="0.01" style="width:80%;display:inline-block" /></td></tr>
+            <tr><td>3.</td><td>Project Cost (1+2)</td><td>Rs <input type="number" name="const_project" min="0" step="0.01" style="width:80%;display:inline-block" /></td></tr>
+            <tr><td>5.</td><td>Total area of Land</td><td><input type="text" name="const_land_area" /></td></tr>
+            <tr><td>6.</td><td>Proposed Built up area (Sq. Ft.)</td><td><input type="number" name="const_builtup" min="0" step="0.01" /></td></tr>
+          </table>
+        </div>
+        <div>
+          <h4>B. FOR PURCHASE OF BUILDING (INCLUDING WHERE BUILDING IS UNDER CONSTRUCTION)</h4>
+          <table class="form">
+            <tr><td style="width:6%">1.</td><td>Purchase price (Agreement Value)</td><td style="width:28%"><input type="number" name="pur_price" min="0" step="0.01" /></td></tr>
+            <tr><td>2.</td><td>Advance Payment made, if any</td><td><input type="number" name="pur_advance" min="0" step="0.01" /></td></tr>
+            <tr><td>3.</td><td>Stage of Construction</td><td><input type="text" name="pur_stage" /></td></tr>
+            <tr><td>4.</td><td>Built up area of the unit</td><td><input type="number" name="pur_builtup" min="0" step="0.01" /></td></tr>
+            <tr><td>5.</td><td>Likely Date of Completion</td><td><input type="date" name="pur_completion" /></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <table class="form">
+      <tr><td colspan="4" class="sec-head">PARTICULARS OF THE IMMOVABLE PROPERTY OFFERED AS SECURITY</td></tr>
+      <tr><td class="label" style="width:30%">Name of the present owner/s of the property</td><td colspan="3"><input type="text" name="prop_owner" /></td></tr>
+      <tr><td class="label">Description of the property</td><td colspan="3"><textarea name="prop_desc" rows="2"></textarea></td></tr>
+      <tr>
+        <td class="label">Location of the property (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_loc" value="Metro" /> Metro</label>
+          <label><input type="radio" name="prop_loc" value="Urban" /> Urban</label>
+          <label><input type="radio" name="prop_loc" value="Semi-Urban" /> Semi-Urban</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Marketability (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_mkt" value="Very Good" /> Very Good</label>
+          <label><input type="radio" name="prop_mkt" value="Good" /> Good</label>
+          <label><input type="radio" name="prop_mkt" value="Fair" /> Fair</label>
+          <label><input type="radio" name="prop_mkt" value="Poor" /> Poor</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Area of the Land</td><td><input type="text" name="prop_land" /></td>
+        <td class="label">Built up area (sq.ft.) / Age</td>
+        <td><input type="number" name="prop_builtup" min="0" step="0.01" placeholder="sq.ft." /> / <input type="number" name="prop_age" min="0" placeholder="years" style="width:70px;display:inline-block" /></td>
+      </tr>
+      <tr><td class="label">POSTAL ADDRESS OF THE PROPERTY</td><td colspan="3"><textarea name="prop_addr" rows="2"></textarea></td></tr>
+      <tr>
+        <td class="label">Village/Town / City</td>
+        <td><input type="text" name="prop_village" /></td>
+        <td colspan="2"><input type="text" name="prop_city" placeholder="City" /></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat / Post-Office</td>
+        <td><input type="text" name="prop_muni" /></td>
+        <td colspan="2"><input type="text" name="prop_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">Police Station / District</td>
+        <td><input type="text" name="prop_ps" /></td>
+        <td colspan="2"><input type="text" name="prop_dist" /></td>
+      </tr>
+      <tr>
+        <td class="label">State / Pin Code</td>
+        <td><input type="text" name="prop_state" /></td>
+        <td colspan="2"><input type="text" name="prop_pin" maxlength="6" /></td>
+      </tr>
+      <tr>
+        <td class="label">Title Deed No / Book no</td>
+        <td><input type="text" name="prop_deed" /></td>
+        <td colspan="2"><input type="text" name="prop_book" /></td>
+      </tr>
+      <tr>
+        <td class="label">Volume No / Page No</td>
+        <td><input type="text" name="prop_vol" /></td>
+        <td colspan="2"><input type="text" name="prop_page" /></td>
+      </tr>
+      <tr>
+        <td class="label">Year of Registration/Purchase / Registry Office</td>
+        <td><input type="text" name="prop_year" /></td>
+        <td colspan="2"><input type="text" name="prop_registry" /></td>
+      </tr>
+      <tr>
+        <td class="label">Purchase Price Rs. / Survey/Circle/Mouza</td>
+        <td><input type="number" name="prop_price" min="0" step="0.01" /></td>
+        <td colspan="2"><input type="text" name="prop_survey" /></td>
+      </tr>
+      <tr>
+        <td class="label">JL No / Khatian no</td>
+        <td><input type="text" name="prop_jl" /></td>
+        <td colspan="2"><input type="text" name="prop_khatian" /></td>
+      </tr>
+      <tr>
+        <td class="label">Dag/plot no / Class of Land</td>
+        <td><input type="text" name="prop_dag" /></td>
+        <td colspan="2"><input type="text" name="prop_class" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="3" class="sec-head">PARTICULARS OF COLLATERAL SECURITIES OFFERED</td></tr>
+      <tr><td colspan="3"><strong>A. Personal guarantee offered, if any</strong></td></tr>
+      <tr><th style="width:6%">#</th><th>Name of the Guarantor</th><th>Nature of Relationship with the applicant/s, if any</th></tr>
+      <tr><td>1</td><td><input type="text" name="guar1_name" /></td><td><input type="text" name="guar1_rel" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="guar2_name" /></td><td><input type="text" name="guar2_rel" /></td></tr>
+      <tr><td colspan="3"><strong>B. Collateral Securities offered, if any</strong></td></tr>
+      <tr><th>#</th><th>Description of Collateral Securities offered</th><th>Present value of Collateral Securities</th></tr>
+      <tr><td>1</td><td><input type="text" name="coll1_desc" /></td><td>Rs <input type="number" name="coll1_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="coll2_desc" /></td><td>Rs <input type="number" name="coll2_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+    </table>
+
+    <div class="sec-head" style="border:1px solid #222;border-bottom:none;padding:4px 6px;background:#e8e8e8;font-weight:700">DECLARATION</div>
+    <div class="decl" style="border-top:none">
+      <p>We declare that all particulars and information given in the application form are true, correct and complete and that they shall form the basis of loan under UCO Corporate Home Loan Scheme to be availed from UCO Bank.</p>
+      <p>I/We confirm that we have had no insolvency proceedings against us nor have we ever been adjudicated /insolvent.</p>
+      <p>It is certified that our unit has not availed any loan from any other Bank/Financial Institution in the past and we are not indebted to any other Bank/Financial Institution other than those mentioned under the para Existing Credit Facilities in above application.</p>
+      <p>We shall furnish all other information that may be inquired by you in connection with our application and same may also be exchanged by you with any agency you may deem fit and you, your representatives, representatives of the "Reserve Bank of India" or any other agency as authorised by you, may, at any time inspect/verify our assets, books of account, property etc. at our premises as given above.</p>
+      <p>We also agree to UCO Bank making enquiries in respect of the loan application made by us. We further agree that our loan if sanctioned shall be governed by the rules of UCO Bank which may be in force from time to time.</p>
+      <label class="accept no-print"><input type="checkbox" name="declare" required /> We agree to the above declaration.</label>
+      <div class="sign-row">
+        <div>
+          <div class="box">(Authorized Signatory)</div>
+          <label>Name <input class="upper" type="text" name="sign1" required /></label>
+          <label>Date:- <input type="date" name="sign1_date" data-today required /></label>
+          <label>Place:- <input type="text" name="sign1_place" required /></label>
+        </div>
+        <div>
+          <div class="box">(Authorized Signatory)</div>
+          <label>Name <input class="upper" type="text" name="sign2" /></label>
+          <label>Date:- <input type="date" name="sign2_date" data-today /></label>
+          <label>Place:- <input type="text" name="sign2_place" /></label>
+        </div>
+      </div>
+      <p class="footer-note">List of Enclosure: As per Annexure-V</p>
+    </div>
+
+    <div class="checklist" style="margin-top:12px">
+      <div class="sec-head" style="margin:-8px -10px 8px;padding:4px 10px;background:#e8e8e8;border-bottom:1px solid #222">Annexure-V — LIST OF DOCUMENTS (Corporate Home Loan)</div>
+      <label><input type="checkbox" name="doc_photos" /> 1. Two passport size photographs of Directors</label>
+      <h4>2. Proof of Identity/Address/Age of all Directors</h4>
+      <label><input type="checkbox" name="doc_voter" /> a) Voter's Identity Card</label>
+      <label><input type="checkbox" name="doc_aadhaar" /> b) Aadhaar Card</label>
+      <label><input type="checkbox" name="doc_pan" /> c) PAN Card</label>
+      <label><input type="checkbox" name="doc_pp" /> d) Pass Port</label>
+      <label><input type="checkbox" name="doc_dl" /> e) Driving Licence</label>
+      <h4>Address proof (any one)</h4>
+      <label><input type="checkbox" name="doc_ration" /> a) Ration Card</label>
+      <label><input type="checkbox" name="doc_aadhaar2" /> b) Aadhaar Card</label>
+      <label><input type="checkbox" name="doc_pp2" /> c) Passport</label>
+      <label><input type="checkbox" name="doc_dl2" /> d) Driving Licence</label>
+      <label><input type="checkbox" name="doc_ebill" /> e) Electricity Bill (Latest)</label>
+      <label><input type="checkbox" name="doc_tbill" /> f) Telephone Bill (Latest)</label>
+      <h4>3. Proof of Identity/Address of Company</h4>
+      <label><input type="checkbox" name="doc_tin" /> a) Tax Identification No. (TIN)</label>
+      <label><input type="checkbox" name="doc_gst" /> b) Goods &amp; Service Tax (GST) Number</label>
+      <label><input type="checkbox" name="doc_f32" /> c) Form 32</label>
+      <label><input type="checkbox" name="doc_f8" /> d) Form 8</label>
+      <label><input type="checkbox" name="doc_cpan" /> e) PAN</label>
+      <label><input type="checkbox" name="doc_cin" /> f) Company Identification Number (CIN)</label>
+      <label><input type="checkbox" name="doc_incorp" /> g) Certificate of Incorporation</label>
+      <label><input type="checkbox" name="doc_aoa" /> h) Articles of Association (AOA)</label>
+      <label><input type="checkbox" name="doc_moa" /> i) Memorandum of Association (MOA)</label>
+      <h4>4. Proof of undertaking Business</h4>
+      <label><input type="checkbox" name="doc_trade" /> a) Trade license</label>
+      <label><input type="checkbox" name="doc_ca" /> b) The statement of accounts (CA/CC)</label>
+      <label><input type="checkbox" name="doc_audit" /> c) Audited Financial statements</label>
+      <label><input type="checkbox" name="doc_rating" /> d) External Rating by approved Credit Agency</label>
+    </div>
+
+    <p class="footer-note">Application form - UCO Corporate Home Loan Scheme</p>
+    <div class="a4-page-foot">Application form - UCO Corporate Home Loan Scheme</div>
+    </div>
+  </form>
+
+  <div id="toast" class="toast no-print" hidden></div>
+  <script src="export-filled-pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

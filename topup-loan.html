@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annexure-I | UCO Top Up Home Loan Application</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <a href="index.html">All forms</a>
+      <a href="home-loan.html">Home Loan</a>
+      <a href="topup-loan.html" class="active">Top Up</a>
+      <a href="corporate-loan.html">Corporate</a>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-ghost" id="btnSave">Save Draft</button>
+      <button type="button" class="btn btn-ghost" id="btnLoad">Load Draft</button>
+      <button type="button" class="btn btn-danger" id="btnClear">Clear</button>
+      <button type="button" class="btn btn-ghost" id="btnSelectedOnly" data-on="0">Selected Only</button>
+      <button type="button" class="btn btn-ghost" id="btnPreview">Preview A4</button>
+      <button type="button" class="btn" id="btnPrint">Print HTML</button>
+      <button type="button" class="btn btn-accent" id="btnExportPdf">Download PDF</button>
+      <button type="submit" form="loanForm" class="btn">Validate</button>
+    </div>
+  </div>
+
+  <form id="loanForm" class="sheet" data-storage-key="uco_topup_loan_v2" data-scheme="topup" data-manual-pages="1" novalidate>
+    <div class="a4-page">
+    <div class="form-top">
+      <div class="addr-block">
+        <p>To</p>
+        <p>The Manager</p>
+        <p>UCO Bank</p>
+        <p><span class="branch-line"><input type="text" name="branchName" required placeholder="................" /> Branch</span></p>
+      </div>
+      <div class="brand-center">
+        <img class="logo-img" src="assets/uco-logo.png?v=3" alt="UCO Bank" />
+      </div>
+      <div class="photos">
+        <div class="annexure-tag" style="position:static;text-align:right;margin-bottom:2px;width:100%">Annexure-I</div>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Applicant</em></span><input type="file" accept="image/*" /></label>
+        <label class="photo-box"><span>Passport size<br>Photograph<br><em>Co-Applicant</em></span><input type="file" accept="image/*" /></label>
+      </div>
+    </div>
+    <p style="margin:2px 0 4px">Sir / Madam,</p>
+
+    <p class="subject">Sub: - Application for Term Loan and/or Cash Credit under UCO Top Up Home Loan Scheme</p>
+
+    <p class="intro">
+      I / We apply for sanction of a term loan limit of Rs
+      <input class="fill" type="number" name="loanAmount" min="0" required />
+      in favour of me/us under UCO Top Up Home Loan Scheme and furnish below the necessary information &amp; relevant particulars:-
+    </p>
+
+    <table class="form">
+      <thead>
+        <tr>
+          <th rowspan="2" style="width:14%"></th>
+          <th colspan="3">Applicant</th>
+          <th colspan="3">Co-Applicant</th>
+        </tr>
+        <tr>
+          <th>First Name</th><th>Middle Name</th><th>Surname</th>
+          <th>First Name</th><th>Middle Name</th><th>Surname</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">Name<br><span class="sub">(In Block letter)</span></td>
+          <td><input class="upper" type="text" name="app_fn" required /></td>
+          <td><input class="upper" type="text" name="app_mn" /></td>
+          <td><input class="upper" type="text" name="app_sn" required /></td>
+          <td><input class="upper" type="text" name="co_fn" /></td>
+          <td><input class="upper" type="text" name="co_mn" /></td>
+          <td><input class="upper" type="text" name="co_sn" /></td>
+        </tr>
+        <tr>
+          <td class="label">Father's Name</td>
+          <td colspan="3"><input class="upper" type="text" name="app_father" /></td>
+          <td colspan="3"><input class="upper" type="text" name="co_father" /></td>
+        </tr>
+        <tr>
+          <td class="label">Husband's Name</td>
+          <td colspan="3"><input class="upper" type="text" name="app_husband" /></td>
+          <td colspan="3"><input class="upper" type="text" name="co_husband" /></td>
+        </tr>
+        <tr>
+          <td class="label">Date of Birth<br><span class="sub">(dd/mm/yyyy)</span> / Age <span class="sub">(years)</span></td>
+          <td colspan="2"><input type="date" name="app_dob" id="app_dob" required /></td>
+          <td><input type="number" name="app_age" data-age-for="app_dob" readonly /></td>
+          <td colspan="2"><input type="date" name="co_dob" id="co_dob" /></td>
+          <td><input type="number" name="co_age" data-age-for="co_dob" readonly /></td>
+        </tr>
+        <tr>
+          <td class="label">Gender (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="app_gender" value="Female" /> Female</label>
+            <label><input type="radio" name="app_gender" value="Third-gender" /> Third-gender</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_gender" value="Male" /> Male</label>
+            <label><input type="radio" name="co_gender" value="Female" /> Female</label>
+            <label><input type="radio" name="co_gender" value="Third-gender" /> Third-gender</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Marital Status (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_marital" value="Married" /> Married</label>
+            <label><input type="radio" name="app_marital" value="Bachelor" /> Bachelor</label>
+            <label><input type="radio" name="app_marital" value="Widow" /> Widow</label>
+            <label><input type="radio" name="app_marital" value="Widower" /> Widower</label>
+            <label><input type="radio" name="app_marital" value="Divorced" /> Divorced</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_marital" value="Married" /> Married</label>
+            <label><input type="radio" name="co_marital" value="Bachelor" /> Bachelor</label>
+            <label><input type="radio" name="co_marital" value="Widow" /> Widow</label>
+            <label><input type="radio" name="co_marital" value="Widower" /> Widower</label>
+            <label><input type="radio" name="co_marital" value="Divorced" /> Divorced</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Category (√)</td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="app_cat" value="Gen" /> Gen</label>
+            <label><input type="radio" name="app_cat" value="SC" /> SC</label>
+            <label><input type="radio" name="app_cat" value="ST" /> ST</label>
+            <label><input type="radio" name="app_cat" value="OBC" /> OBC</label>
+          </td>
+          <td colspan="3" class="choices">
+            <label><input type="radio" name="co_cat" value="Gen" /> Gen</label>
+            <label><input type="radio" name="co_cat" value="SC" /> SC</label>
+            <label><input type="radio" name="co_cat" value="ST" /> ST</label>
+            <label><input type="radio" name="co_cat" value="OBC" /> OBC</label>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">CURRENT ADDRESS</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Address<br><span class="sub">(Holding/ Premises no. Flat/floor no. Street Ward no. etc.)</span></td>
+        <td colspan="2"><textarea name="app_cur_addr" rows="3"></textarea></td>
+        <td colspan="2"><textarea name="co_cur_addr" rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat &amp; Village/Town</td>
+        <td><input type="text" name="app_cur_muni" /></td><td><input type="text" name="app_cur_village" /></td>
+        <td><input type="text" name="co_cur_muni" /></td><td><input type="text" name="co_cur_village" /></td>
+      </tr>
+      <tr>
+        <td class="label">City / Post-Office</td>
+        <td><input type="text" name="app_cur_city" /></td><td><input type="text" name="app_cur_po" /></td>
+        <td><input type="text" name="co_cur_city" /></td><td><input type="text" name="co_cur_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_cur_dist" /></td><td><input type="text" name="app_cur_state" /></td>
+        <td><input type="text" name="co_cur_dist" /></td><td><input type="text" name="co_cur_state" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin Code / E mail</td>
+        <td><input type="text" name="app_cur_pin" maxlength="6" /></td><td><input type="email" name="app_cur_email" /></td>
+        <td><input type="text" name="co_cur_pin" maxlength="6" /></td><td><input type="email" name="co_cur_email" /></td>
+      </tr>
+      <tr>
+        <td class="label">Phone / Mobile</td>
+        <td><input type="tel" name="app_cur_phone" /></td><td><input type="tel" name="app_cur_mobile" required /></td>
+        <td><input type="tel" name="co_cur_phone" /></td><td><input type="tel" name="co_cur_mobile" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of years in Current Address</td>
+        <td colspan="2"><input type="number" name="app_cur_years" min="0" step="0.5" /></td>
+        <td colspan="2"><input type="number" name="co_cur_years" min="0" step="0.5" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">PERMANENT ADDRESS</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Address</td>
+        <td colspan="2"><textarea name="app_perm_addr" rows="2"></textarea></td>
+        <td colspan="2"><textarea name="co_perm_addr" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality / Village/Town</td>
+        <td><input type="text" name="app_perm_muni" /></td><td><input type="text" name="app_perm_village" /></td>
+        <td><input type="text" name="co_perm_muni" /></td><td><input type="text" name="co_perm_village" /></td>
+      </tr>
+      <tr>
+        <td class="label">City / Post-Office</td>
+        <td><input type="text" name="app_perm_city" /></td><td><input type="text" name="app_perm_po" /></td>
+        <td><input type="text" name="co_perm_city" /></td><td><input type="text" name="co_perm_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_perm_dist" /></td><td><input type="text" name="app_perm_state" /></td>
+        <td><input type="text" name="co_perm_dist" /></td><td><input type="text" name="co_perm_state" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin Code / Phone</td>
+        <td><input type="text" name="app_perm_pin" maxlength="6" /></td><td><input type="tel" name="app_perm_phone" /></td>
+        <td><input type="text" name="co_perm_pin" maxlength="6" /></td><td><input type="tel" name="co_perm_phone" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">RELATIONSHIP WITH ANY MEMBER OF UCO BANK STAFF</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Relationship with any Member of UCO Bank Staff (√)</td>
+        <td class="choices"><label><input type="radio" name="app_staff" value="Yes" /> Yes</label><label><input type="radio" name="app_staff" value="No" checked /> No</label></td>
+        <td><input type="text" name="app_staff_nature" placeholder="If yes, Nature of relationship" /></td>
+        <td class="choices"><label><input type="radio" name="co_staff" value="Yes" /> Yes</label><label><input type="radio" name="co_staff" value="No" checked /> No</label></td>
+        <td><input type="text" name="co_staff_nature" placeholder="If yes, Nature of relationship" /></td>
+      </tr>
+      <tr>
+        <td class="label">Name of the UCO Bank Staff / PFM No.</td>
+        <td><input type="text" name="app_staff_name" /></td><td><input type="text" name="app_staff_pfm" /></td>
+        <td><input type="text" name="co_staff_name" /></td><td><input type="text" name="co_staff_pfm" /></td>
+      </tr>
+      <tr>
+        <td class="label">Category (√) / Present Place of Posting</td>
+        <td class="choices">
+          <label><input type="radio" name="app_staff_cat" value="Officer" /> Officer</label>
+          <label><input type="radio" name="app_staff_cat" value="Clerk" /> Clerk</label>
+          <label><input type="radio" name="app_staff_cat" value="Sub-staff" /> Sub-staff</label>
+        </td>
+        <td><input type="text" name="app_staff_posting" /></td>
+        <td class="choices">
+          <label><input type="radio" name="co_staff_cat" value="Officer" /> Officer</label>
+          <label><input type="radio" name="co_staff_cat" value="Clerk" /> Clerk</label>
+          <label><input type="radio" name="co_staff_cat" value="Sub-staff" /> Sub-staff</label>
+        </td>
+        <td><input type="text" name="co_staff_posting" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">EDUCATIONAL QUALIFICATION</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Academic / Professional Qualification</td>
+        <td><input type="text" name="app_academic" /></td><td><input type="text" name="app_professional" /></td>
+        <td><input type="text" name="co_academic" /></td><td><input type="text" name="co_professional" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">FAMILY MEMBERS</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Minors (No.) / Adults (No.)</td>
+        <td><input type="number" name="app_minors" min="0" /></td><td><input type="number" name="app_adults" min="0" /></td>
+        <td><input type="number" name="co_minors" min="0" /></td><td><input type="number" name="co_adults" min="0" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of Family Members / No. of Dependents</td>
+        <td><input type="number" name="app_family" min="0" /></td><td><input type="number" name="app_dependents" min="0" /></td>
+        <td><input type="number" name="co_family" min="0" /></td><td><input type="number" name="co_dependents" min="0" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">OTHER INFORMATION</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Pan Card/ GIR no. / Ration Card no.</td>
+        <td><input class="upper" type="text" name="app_pan" maxlength="10" /></td><td><input type="text" name="app_ration" /></td>
+        <td><input class="upper" type="text" name="co_pan" maxlength="10" /></td><td><input type="text" name="co_ration" /></td>
+      </tr>
+      <tr>
+        <td class="label">Voter Id Card no. / Passport no.</td>
+        <td><input type="text" name="app_voter" /></td><td><input type="text" name="app_passport" /></td>
+        <td><input type="text" name="co_voter" /></td><td><input type="text" name="co_passport" /></td>
+      </tr>
+      <tr>
+        <td class="label">Driving License no. / Office Identity Card no.</td>
+        <td><input type="text" name="app_dl" /></td><td><input type="text" name="app_oid" /></td>
+        <td><input type="text" name="co_dl" /></td><td><input type="text" name="co_oid" /></td>
+      </tr>
+      <tr>
+        <td class="label">Relationship between the Applicant &amp; Co-applicant</td>
+        <td colspan="4"><input type="text" name="app_co_relation" /></td>
+      </tr>
+      <tr>
+        <td class="label">Age of Banking Relationship with UCO Bank</td>
+        <td colspan="2" class="choices">
+          <span>New Customer /</span>
+          <input type="number" name="app_bank_months" placeholder="Months" style="width:64px;display:inline-block;border-bottom:1px dotted #333" /> /
+          <input type="number" name="app_bank_years" placeholder="Years" style="width:64px;display:inline-block;border-bottom:1px dotted #333" />
+        </td>
+        <td colspan="2" class="choices">
+          <span>New Customer /</span>
+          <input type="number" name="co_bank_months" placeholder="Months" style="width:64px;display:inline-block;border-bottom:1px dotted #333" /> /
+          <input type="number" name="co_bank_years" placeholder="Years" style="width:64px;display:inline-block;border-bottom:1px dotted #333" />
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Whether you are guarantor of someone else? (√)</td>
+        <td colspan="2" class="choices"><label><input type="radio" name="app_guarantor" value="Yes" /> Yes</label><label><input type="radio" name="app_guarantor" value="No" checked /> No</label></td>
+        <td colspan="2" class="choices"><label><input type="radio" name="co_guarantor" value="Yes" /> Yes</label><label><input type="radio" name="co_guarantor" value="No" checked /> No</label></td>
+      </tr>
+      <tr>
+        <td class="label">SB/Current a/c no. with UCO BANK (CBS Branch)</td>
+        <td colspan="2"><input type="text" name="app_sb" /></td>
+        <td colspan="2"><input type="text" name="co_sb" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="5" class="sec-head">OCCUPATION PARTICULARS:-</td></tr>
+      <tr><th style="width:14%"></th><th colspan="2">Applicant</th><th colspan="2">Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Occupation (√)</td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="app_occ" value="Service" /> Service</label>
+          <label><input type="radio" name="app_occ" value="Business" /> Business</label>
+          <label><input type="radio" name="app_occ" value="Professional" /> Professional</label>
+          <label><input type="radio" name="app_occ" value="Self-employed" /> Self-employed</label>
+          <label><input type="radio" name="app_occ" value="Agriculture" /> Agriculture</label>
+          <label><input type="radio" name="app_occ" value="Retired" /> Retired</label>
+          <label><input type="radio" name="app_occ" value="House wife" /> House wife</label>
+          <label><input type="radio" name="app_occ" value="Student" /> Student</label>
+          <label><input type="radio" name="app_occ" value="Others" /> Others</label>
+        </td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="co_occ" value="Service" /> Service</label>
+          <label><input type="radio" name="co_occ" value="Business" /> Business</label>
+          <label><input type="radio" name="co_occ" value="Professional" /> Professional</label>
+          <label><input type="radio" name="co_occ" value="Self-employed" /> Self-employed</label>
+          <label><input type="radio" name="co_occ" value="Agriculture" /> Agriculture</label>
+          <label><input type="radio" name="co_occ" value="Retired" /> Retired</label>
+          <label><input type="radio" name="co_occ" value="House wife" /> House wife</label>
+          <label><input type="radio" name="co_occ" value="Student" /> Student</label>
+          <label><input type="radio" name="co_occ" value="Others" /> Others</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Designation / Department</td>
+        <td><input type="text" name="app_desig" /></td><td><input type="text" name="app_dept" /></td>
+        <td><input type="text" name="co_desig" /></td><td><input type="text" name="co_dept" /></td>
+      </tr>
+      <tr>
+        <td class="label">No. of years in Present Occupation / Emp / PF No.</td>
+        <td><input type="number" name="app_occ_yrs" min="0" step="0.5" /></td><td><input type="text" name="app_empf" /></td>
+        <td><input type="number" name="co_occ_yrs" min="0" step="0.5" /></td><td><input type="text" name="co_empf" /></td>
+      </tr>
+      <tr>
+        <td class="label">Date of Retirement / Retirement Age</td>
+        <td><input type="date" name="app_retire_dt" /></td><td><input type="number" name="app_retire_age" min="0" /></td>
+        <td><input type="date" name="co_retire_dt" /></td><td><input type="number" name="co_retire_age" min="0" /></td>
+      </tr>
+      <tr>
+        <td class="label">Name of the Employer / Business Organization</td>
+        <td colspan="2"><input type="text" name="app_employer" /></td>
+        <td colspan="2"><input type="text" name="co_employer" /></td>
+      </tr>
+      <tr>
+        <td class="label">Address of the Employer / Business Organization</td>
+        <td colspan="2"><textarea name="app_emp_addr" rows="2"></textarea></td>
+        <td colspan="2"><textarea name="co_emp_addr" rows="2"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label">Village/Town/City / Post-Office</td>
+        <td><input type="text" name="app_emp_city" /></td><td><input type="text" name="app_emp_po" /></td>
+        <td><input type="text" name="co_emp_city" /></td><td><input type="text" name="co_emp_po" /></td>
+      </tr>
+      <tr>
+        <td class="label">District / State</td>
+        <td><input type="text" name="app_emp_dist" /></td><td><input type="text" name="app_emp_state" /></td>
+        <td><input type="text" name="co_emp_dist" /></td><td><input type="text" name="co_emp_state" /></td>
+      </tr>
+      <tr>
+        <td class="label">Pin / Phone</td>
+        <td><input type="text" name="app_emp_pin" maxlength="6" /></td><td><input type="tel" name="app_emp_phone" /></td>
+        <td><input type="text" name="co_emp_pin" maxlength="6" /></td><td><input type="tel" name="co_emp_phone" /></td>
+      </tr>
+      <tr>
+        <td class="label">Fax / E mail</td>
+        <td><input type="text" name="app_emp_fax" /></td><td><input type="email" name="app_emp_email" /></td>
+        <td><input type="text" name="co_emp_fax" /></td><td><input type="email" name="co_emp_email" /></td>
+      </tr>
+      <tr>
+        <td class="label">Nature of Employment (√)</td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="app_emp_nature" value="Transferable" /> Transferable</label>
+          <label><input type="radio" name="app_emp_nature" value="Non-Transferable" /> Non-Transferable</label>
+        </td>
+        <td colspan="2" class="choices">
+          <label><input type="radio" name="co_emp_nature" value="Transferable" /> Transferable</label>
+          <label><input type="radio" name="co_emp_nature" value="Non-Transferable" /> Non-Transferable</label>
+        </td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="3" class="sec-head">INCOME PARTICULARS:-</td></tr>
+      <tr><th style="width:40%"></th><th>Applicant</th><th>Co-Applicant</th></tr>
+      <tr>
+        <td class="label">Monthly Income from Occupation (A) Rs.</td>
+        <td><input type="number" name="app_incA" data-income min="0" step="0.01" /></td>
+        <td><input type="number" name="co_incA" data-income min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Other Regular Income per month (B) Rs. / Source</td>
+        <td><input type="number" name="app_incB" data-income min="0" step="0.01" /><input type="text" name="app_incB_src" placeholder="Source" /></td>
+        <td><input type="number" name="co_incB" data-income min="0" step="0.01" /><input type="text" name="co_incB_src" placeholder="Source" /></td>
+      </tr>
+      <tr>
+        <td class="label">Total Monthly Income (C=A+B) Rs.</td>
+        <td><input type="number" name="app_incC" readonly /></td>
+        <td><input type="number" name="co_incC" readonly /></td>
+      </tr>
+      <tr>
+        <td class="label">Monthly Deductions / Expenses (D) Rs.</td>
+        <td><input type="number" name="app_incD" data-income min="0" step="0.01" /></td>
+        <td><input type="number" name="co_incD" data-income min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Net Income (E=C-D) Rs.</td>
+        <td><input type="number" name="app_incE" readonly /></td>
+        <td><input type="number" name="co_incE" readonly /></td>
+      </tr>
+      <tr>
+        <td class="label">Monthly Repayment (EMI) of any outstanding loan/s Rs.</td>
+        <td><input type="number" name="app_emi_exist" min="0" step="0.01" /></td>
+        <td><input type="number" name="co_emi_exist" min="0" step="0.01" /></td>
+      </tr>
+    </table>
+
+    <!-- TOP-UP SPECIFIC -->
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">EXISTING HOME LOAN DETAILS</td></tr>
+      <tr><td class="label" style="width:40%">1. Loan Account No.</td><td><input type="text" name="exist_ac" required /></td></tr>
+      <tr><td class="label">2. Sanctioned Amount</td><td><input type="number" name="exist_sanctioned" min="0" step="0.01" /></td></tr>
+      <tr><td class="label">3. Disbursed Amount</td><td><input type="number" name="exist_disbursed" min="0" step="0.01" /></td></tr>
+      <tr><td class="label">4. Present Out-standing Balance</td><td><input type="number" name="exist_os" min="0" step="0.01" /></td></tr>
+      <tr><td class="label">5. Present EMI</td><td><input type="number" name="exist_emi" min="0" step="0.01" /></td></tr>
+      <tr><td class="label">6. Period of Loan</td><td><input type="text" name="exist_period" /></td></tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="2" class="sec-head">PARTICULARS OF LOAN APPLIED</td></tr>
+      <tr>
+        <td class="label" style="width:40%">Amount of Loan Applied</td>
+        <td><input type="number" name="applied_amt" min="0" step="0.01" /></td>
+      </tr>
+      <tr>
+        <td class="label">Purpose of Loan (√)</td>
+        <td class="choices">
+          <label><input type="checkbox" name="tu_purpose" value="Repair and Renovation/Furnishing" /> Repair and Renovation/Furnishing</label><br />
+          <label><input type="checkbox" name="tu_purpose" value="Educational Expenses of Dependent Children" /> Educational Expenses of Dependent Children</label><br />
+          <label><input type="checkbox" name="tu_purpose" value="Business needs/for Expansion of Business" /> Business needs/for Expansion of Business</label><br />
+          <label><input type="checkbox" name="tu_purpose" value="Financial requirements for agriculture operation" /> Financial requirements for agriculture operation</label><br />
+          <label><input type="checkbox" name="tu_purpose" value="Any other purpose" /> Any other purpose (Please Specify)</label>
+          <input type="text" name="tu_purpose_other" placeholder="Specify other purpose" style="margin-top:4px;border-bottom:1px dotted #333" />
+        </td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="4" class="sec-head">PARTICULARS OF THE IMMOVABLE PROPERTY OFFERED AS SECURITY</td></tr>
+      <tr><td class="label" style="width:30%">Name of the present owner/s of the property</td><td colspan="3"><input type="text" name="prop_owner" /></td></tr>
+      <tr><td class="label">Description of the property</td><td colspan="3"><textarea name="prop_desc" rows="2"></textarea></td></tr>
+      <tr>
+        <td class="label">Location of the property (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_loc" value="Metro" /> Metro</label>
+          <label><input type="radio" name="prop_loc" value="Urban" /> Urban</label>
+          <label><input type="radio" name="prop_loc" value="Semi-Urban" /> Semi-Urban</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Marketability (√)</td>
+        <td colspan="3" class="choices">
+          <label><input type="radio" name="prop_mkt" value="Very Good" /> Very Good</label>
+          <label><input type="radio" name="prop_mkt" value="Good" /> Good</label>
+          <label><input type="radio" name="prop_mkt" value="Fair" /> Fair</label>
+          <label><input type="radio" name="prop_mkt" value="Poor" /> Poor</label>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Area of the Land</td><td><input type="text" name="prop_land" /></td>
+        <td class="label">Built up area (sq.ft.) / Age of Building</td>
+        <td><input type="number" name="prop_builtup" min="0" step="0.01" placeholder="sq.ft." /> / <input type="number" name="prop_age" min="0" placeholder="years" style="width:70px;display:inline-block" /></td>
+      </tr>
+      <tr><td class="label">POSTAL ADDRESS OF THE PROPERTY</td><td colspan="3"><textarea name="prop_addr" rows="2"></textarea></td></tr>
+      <tr>
+        <td class="label">Village/Town / City</td>
+        <td><input type="text" name="prop_village" /></td>
+        <td colspan="2"><input type="text" name="prop_city" placeholder="City" /></td>
+      </tr>
+      <tr>
+        <td class="label">Municipality /Corporation / Panchayat / Post-Office</td>
+        <td><input type="text" name="prop_muni" /></td>
+        <td colspan="2"><input type="text" name="prop_po" placeholder="Post-Office" /></td>
+      </tr>
+      <tr>
+        <td class="label">Police Station / District</td>
+        <td><input type="text" name="prop_ps" /></td>
+        <td colspan="2"><input type="text" name="prop_dist" /></td>
+      </tr>
+      <tr>
+        <td class="label">State / Pin Code</td>
+        <td><input type="text" name="prop_state" /></td>
+        <td colspan="2"><input type="text" name="prop_pin" maxlength="6" /></td>
+      </tr>
+      <tr>
+        <td class="label">Title Deed No / Book no</td>
+        <td><input type="text" name="prop_deed" /></td>
+        <td colspan="2"><input type="text" name="prop_book" placeholder="Book no" /></td>
+      </tr>
+      <tr>
+        <td class="label">Volume No / Page No</td>
+        <td><input type="text" name="prop_vol" /></td>
+        <td colspan="2"><input type="text" name="prop_page" /></td>
+      </tr>
+      <tr>
+        <td class="label">Year of Registration/Purchase / Registry Office</td>
+        <td><input type="text" name="prop_year" /></td>
+        <td colspan="2"><input type="text" name="prop_registry" /></td>
+      </tr>
+      <tr>
+        <td class="label">Purchase Price Rs. / Survey/Circle/Mouza</td>
+        <td><input type="number" name="prop_price" min="0" step="0.01" /></td>
+        <td colspan="2"><input type="text" name="prop_survey" /></td>
+      </tr>
+      <tr>
+        <td class="label">JL No / Khatian no</td>
+        <td><input type="text" name="prop_jl" /></td>
+        <td colspan="2"><input type="text" name="prop_khatian" /></td>
+      </tr>
+      <tr>
+        <td class="label">Dag/plot no / Class of Land</td>
+        <td><input type="text" name="prop_dag" /></td>
+        <td colspan="2"><input type="text" name="prop_class" /></td>
+      </tr>
+    </table>
+
+    <table class="form">
+      <tr><td colspan="3" class="sec-head">PARTICULARS OF COLLATERAL SECURITIES OFFERED</td></tr>
+      <tr><td colspan="3"><strong>A. Personal guarantee offered, if any</strong></td></tr>
+      <tr><th style="width:6%">#</th><th>Name of the Guarantor</th><th>Nature of Relationship with the applicant/s, if any</th></tr>
+      <tr><td>1</td><td><input type="text" name="guar1_name" /></td><td><input type="text" name="guar1_rel" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="guar2_name" /></td><td><input type="text" name="guar2_rel" /></td></tr>
+      <tr><td colspan="3"><strong>B. Collateral Securities offered, if any</strong></td></tr>
+      <tr><th>#</th><th>Description of Collateral Securities offered</th><th>Present value of Collateral Securities</th></tr>
+      <tr><td>1</td><td><input type="text" name="coll1_desc" /></td><td>Rs <input type="number" name="coll1_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+      <tr><td>2</td><td><input type="text" name="coll2_desc" /></td><td>Rs <input type="number" name="coll2_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+      <tr><td>3</td><td><input type="text" name="coll3_desc" /></td><td>Rs <input type="number" name="coll3_val" min="0" step="0.01" style="width:70%;display:inline-block" /></td></tr>
+    </table>
+
+    <div class="sec-head" style="border:1px solid #222;border-bottom:none;padding:4px 6px;background:#e8e8e8;font-weight:700">DECLARATION</div>
+    <div class="decl" style="border-top:none">
+      <p>I/We declare that all particulars and information given in the application form are true, correct and complete and that they shall form the basis of loan under UCO Top Up Home Loan Scheme to be availed from UCO Bank.</p>
+      <p>I/We confirm that we have had no insolvency proceedings against me/us nor have I/we ever been adjudicated /insolvent.</p>
+      <p>I/we also agree to UCO Bank making enquiries in respect of the loan application made by me/us.</p>
+      <p>I/We further agree that my/our loan if sanctioned shall be governed by the rules of UCO Bank which may be in force from time to time.</p>
+      <label class="accept no-print"><input type="checkbox" name="declare" required /> I / We agree to the above declaration.</label>
+      <div class="sign-row">
+        <div>
+          <div class="box">(Applicant's Signature)</div>
+          <label>Name <input class="upper" type="text" name="app_sign" required /></label>
+          <label>Date:- <input type="date" name="app_sign_date" data-today required /></label>
+          <label>Place:- <input type="text" name="app_sign_place" required /></label>
+        </div>
+        <div>
+          <div class="box">(Co-Applicant's Signature)</div>
+          <label>Name <input class="upper" type="text" name="co_sign" /></label>
+          <label>Date:- <input type="date" name="co_sign_date" data-today /></label>
+          <label>Place:- <input type="text" name="co_sign_place" /></label>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">Application form - UCO Top Up Home Loan Scheme</p>
+    <div class="a4-page-foot">Application form - UCO Top Up Home Loan Scheme</div>
+    </div>
+  </form>
+
+  <div id="toast" class="toast no-print" hidden></div>
+  <script src="export-filled-pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

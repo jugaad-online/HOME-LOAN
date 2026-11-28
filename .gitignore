@@ -1,0 +1,20 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local extraction / scratch (keep final logo)
+assets/pdf-logo/
+assets/_extract_logo.py
+
+# Optional large source circular (forms are self-contained)
+# Uncomment if you prefer not to publish the master circular:
+# Home Loan_Master_2025-26_21042025.pdf
+# Home Loan_Master_2025-26_21042025.docx
